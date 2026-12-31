@@ -1,0 +1,28 @@
+{
+ "id": "p_014",
+ "split": "dev",
+ "about": "Explained in the week before",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "lower_back",
+   "week": 3
+  },
+  {
+   "kind": "noted",
+   "week": 3,
+   "any_of": [
+    "drive",
+    "driving",
+    "drove",
+    "wedding"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "3": "The long drive to the wedding. I think I wrote about it."
+ }
+}

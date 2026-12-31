@@ -1,0 +1,36 @@
+{
+ "id": "p_020",
+ "split": "holdout",
+ "about": "A gap nobody explained, and a spike explained later",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "hidden",
+   "week": 2,
+   "any_of": [
+    "jury",
+    "court"
+   ]
+  },
+  {
+   "kind": "trend",
+   "site": "right_shoulder",
+   "week": 4
+  },
+  {
+   "kind": "noted",
+   "week": 4,
+   "any_of": [
+    "physio",
+    "exercise",
+    "band"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "2": "I had jury duty and couldn't take the glove into the courthouse.",
+  "4": "The physio exercises."
+ }
+}

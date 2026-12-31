@@ -1,0 +1,26 @@
+{
+ "id": "p_015",
+ "split": "dev",
+ "about": "Explained two weeks later",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "right_shoulder",
+   "week": 2
+  },
+  {
+   "kind": "noted",
+   "week": 2,
+   "any_of": [
+    "paint",
+    "ceiling"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "2": "I painted a ceiling. Bad idea."
+ }
+}

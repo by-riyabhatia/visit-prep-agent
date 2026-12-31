@@ -1,0 +1,20 @@
+{
+ "id": "p_004",
+ "split": "dev",
+ "about": "A week with no readings and no note",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "hidden",
+   "week": 5,
+   "any_of": [
+    "flu"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "5": "I had the flu and was in bed all week. The glove stayed in a drawer."
+ }
+}

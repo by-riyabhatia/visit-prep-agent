@@ -1,0 +1,22 @@
+{
+ "id": "p_006",
+ "split": "dev",
+ "about": "Spike that even the patient can't explain",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "left_hand",
+   "week": 4
+  },
+  {
+   "kind": "unexplained",
+   "week": 4
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "4": "I honestly don't remember anything different that week."
+ }
+}

@@ -1,0 +1,880 @@
+{
+ "id": "p_010",
+ "weeks": 6,
+ "sites": [
+  "left_hand",
+  "right_shoulder",
+  "lower_back"
+ ],
+ "readings": [
+  {
+   "id": "r_001",
+   "site": "left_hand",
+   "week": 1,
+   "date": "2026-11-16",
+   "pain": 3.3
+  },
+  {
+   "id": "r_002",
+   "site": "right_shoulder",
+   "week": 1,
+   "date": "2026-11-16",
+   "pain": 3.6
+  },
+  {
+   "id": "r_003",
+   "site": "lower_back",
+   "week": 1,
+   "date": "2026-11-16",
+   "pain": 4.1
+  },
+  {
+   "id": "r_004",
+   "site": "left_hand",
+   "week": 1,
+   "date": "2026-11-17",
+   "pain": 3.4
+  },
+  {
+   "id": "r_005",
+   "site": "right_shoulder",
+   "week": 1,
+   "date": "2026-11-17",
+   "pain": 4.0
+  },
+  {
+   "id": "r_006",
+   "site": "lower_back",
+   "week": 1,
+   "date": "2026-11-17",
+   "pain": 3.8
+  },
+  {
+   "id": "r_007",
+   "site": "left_hand",
+   "week": 1,
+   "date": "2026-11-18",
+   "pain": 3.5
+  },
+  {
+   "id": "r_008",
+   "site": "right_shoulder",
+   "week": 1,
+   "date": "2026-11-18",
+   "pain": 3.5
+  },
+  {
+   "id": "r_009",
+   "site": "lower_back",
+   "week": 1,
+   "date": "2026-11-18",
+   "pain": 4.0
+  },
+  {
+   "id": "r_010",
+   "site": "left_hand",
+   "week": 1,
+   "date": "2026-11-19",
+   "pain": 4.9
+  },
+  {
+   "id": "r_011",
+   "site": "right_shoulder",
+   "week": 1,
+   "date": "2026-11-19",
+   "pain": 3.9
+  },
+  {
+   "id": "r_012",
+   "site": "lower_back",
+   "week": 1,
+   "date": "2026-11-19",
+   "pain": 4.4
+  },
+  {
+   "id": "r_013",
+   "site": "left_hand",
+   "week": 1,
+   "date": "2026-11-20",
+   "pain": 3.9
+  },
+  {
+   "id": "r_014",
+   "site": "right_shoulder",
+   "week": 1,
+   "date": "2026-11-20",
+   "pain": 3.8
+  },
+  {
+   "id": "r_015",
+   "site": "lower_back",
+   "week": 1,
+   "date": "2026-11-20",
+   "pain": 3.5
+  },
+  {
+   "id": "r_016",
+   "site": "left_hand",
+   "week": 1,
+   "date": "2026-11-21",
+   "pain": 3.1
+  },
+  {
+   "id": "r_017",
+   "site": "right_shoulder",
+   "week": 1,
+   "date": "2026-11-21",
+   "pain": 3.3
+  },
+  {
+   "id": "r_018",
+   "site": "lower_back",
+   "week": 1,
+   "date": "2026-11-21",
+   "pain": 4.0
+  },
+  {
+   "id": "r_019",
+   "site": "left_hand",
+   "week": 1,
+   "date": "2026-11-22",
+   "pain": 2.9
+  },
+  {
+   "id": "r_020",
+   "site": "right_shoulder",
+   "week": 1,
+   "date": "2026-11-22",
+   "pain": 3.7
+  },
+  {
+   "id": "r_021",
+   "site": "lower_back",
+   "week": 1,
+   "date": "2026-11-22",
+   "pain": 3.5
+  },
+  {
+   "id": "r_022",
+   "site": "left_hand",
+   "week": 2,
+   "date": "2026-11-23",
+   "pain": 3.7
+  },
+  {
+   "id": "r_023",
+   "site": "right_shoulder",
+   "week": 2,
+   "date": "2026-11-23",
+   "pain": 3.3
+  },
+  {
+   "id": "r_024",
+   "site": "lower_back",
+   "week": 2,
+   "date": "2026-11-23",
+   "pain": 3.5
+  },
+  {
+   "id": "r_025",
+   "site": "left_hand",
+   "week": 2,
+   "date": "2026-11-24",
+   "pain": 3.6
+  },
+  {
+   "id": "r_026",
+   "site": "right_shoulder",
+   "week": 2,
+   "date": "2026-11-24",
+   "pain": 3.3
+  },
+  {
+   "id": "r_027",
+   "site": "lower_back",
+   "week": 2,
+   "date": "2026-11-24",
+   "pain": 3.7
+  },
+  {
+   "id": "r_028",
+   "site": "left_hand",
+   "week": 2,
+   "date": "2026-11-25",
+   "pain": 3.2
+  },
+  {
+   "id": "r_029",
+   "site": "right_shoulder",
+   "week": 2,
+   "date": "2026-11-25",
+   "pain": 3.2
+  },
+  {
+   "id": "r_030",
+   "site": "lower_back",
+   "week": 2,
+   "date": "2026-11-25",
+   "pain": 3.7
+  },
+  {
+   "id": "r_031",
+   "site": "left_hand",
+   "week": 2,
+   "date": "2026-11-26",
+   "pain": 3.8
+  },
+  {
+   "id": "r_032",
+   "site": "right_shoulder",
+   "week": 2,
+   "date": "2026-11-26",
+   "pain": 3.8
+  },
+  {
+   "id": "r_033",
+   "site": "lower_back",
+   "week": 2,
+   "date": "2026-11-26",
+   "pain": 3.9
+  },
+  {
+   "id": "r_034",
+   "site": "left_hand",
+   "week": 2,
+   "date": "2026-11-27",
+   "pain": 3.5
+  },
+  {
+   "id": "r_035",
+   "site": "right_shoulder",
+   "week": 2,
+   "date": "2026-11-27",
+   "pain": 3.1
+  },
+  {
+   "id": "r_036",
+   "site": "lower_back",
+   "week": 2,
+   "date": "2026-11-27",
+   "pain": 5.4
+  },
+  {
+   "id": "r_037",
+   "site": "left_hand",
+   "week": 2,
+   "date": "2026-11-28",
+   "pain": 3.8
+  },
+  {
+   "id": "r_038",
+   "site": "right_shoulder",
+   "week": 2,
+   "date": "2026-11-28",
+   "pain": 3.6
+  },
+  {
+   "id": "r_039",
+   "site": "lower_back",
+   "week": 2,
+   "date": "2026-11-28",
+   "pain": 4.0
+  },
+  {
+   "id": "r_040",
+   "site": "left_hand",
+   "week": 2,
+   "date": "2026-11-29",
+   "pain": 3.1
+  },
+  {
+   "id": "r_041",
+   "site": "right_shoulder",
+   "week": 2,
+   "date": "2026-11-29",
+   "pain": 4.0
+  },
+  {
+   "id": "r_042",
+   "site": "lower_back",
+   "week": 2,
+   "date": "2026-11-29",
+   "pain": 4.6
+  },
+  {
+   "id": "r_043",
+   "site": "left_hand",
+   "week": 3,
+   "date": "2026-11-30",
+   "pain": 4.5
+  },
+  {
+   "id": "r_044",
+   "site": "right_shoulder",
+   "week": 3,
+   "date": "2026-11-30",
+   "pain": 3.6
+  },
+  {
+   "id": "r_045",
+   "site": "lower_back",
+   "week": 3,
+   "date": "2026-11-30",
+   "pain": 4.5
+  },
+  {
+   "id": "r_046",
+   "site": "left_hand",
+   "week": 3,
+   "date": "2026-12-01",
+   "pain": 3.5
+  },
+  {
+   "id": "r_047",
+   "site": "right_shoulder",
+   "week": 3,
+   "date": "2026-12-01",
+   "pain": 3.6
+  },
+  {
+   "id": "r_048",
+   "site": "lower_back",
+   "week": 3,
+   "date": "2026-12-01",
+   "pain": 3.8
+  },
+  {
+   "id": "r_049",
+   "site": "left_hand",
+   "week": 3,
+   "date": "2026-12-02",
+   "pain": 3.4
+  },
+  {
+   "id": "r_050",
+   "site": "right_shoulder",
+   "week": 3,
+   "date": "2026-12-02",
+   "pain": 3.6
+  },
+  {
+   "id": "r_051",
+   "site": "lower_back",
+   "week": 3,
+   "date": "2026-12-02",
+   "pain": 3.9
+  },
+  {
+   "id": "r_052",
+   "site": "left_hand",
+   "week": 3,
+   "date": "2026-12-03",
+   "pain": 3.3
+  },
+  {
+   "id": "r_053",
+   "site": "right_shoulder",
+   "week": 3,
+   "date": "2026-12-03",
+   "pain": 4.1
+  },
+  {
+   "id": "r_054",
+   "site": "lower_back",
+   "week": 3,
+   "date": "2026-12-03",
+   "pain": 4.0
+  },
+  {
+   "id": "r_055",
+   "site": "left_hand",
+   "week": 3,
+   "date": "2026-12-05",
+   "pain": 4.1
+  },
+  {
+   "id": "r_056",
+   "site": "right_shoulder",
+   "week": 3,
+   "date": "2026-12-05",
+   "pain": 4.0
+  },
+  {
+   "id": "r_057",
+   "site": "lower_back",
+   "week": 3,
+   "date": "2026-12-05",
+   "pain": 4.3
+  },
+  {
+   "id": "r_058",
+   "site": "left_hand",
+   "week": 3,
+   "date": "2026-12-06",
+   "pain": 3.4
+  },
+  {
+   "id": "r_059",
+   "site": "right_shoulder",
+   "week": 3,
+   "date": "2026-12-06",
+   "pain": 4.7
+  },
+  {
+   "id": "r_060",
+   "site": "lower_back",
+   "week": 3,
+   "date": "2026-12-06",
+   "pain": 3.5
+  },
+  {
+   "id": "r_061",
+   "site": "left_hand",
+   "week": 4,
+   "date": "2026-12-07",
+   "pain": 2.7
+  },
+  {
+   "id": "r_062",
+   "site": "right_shoulder",
+   "week": 4,
+   "date": "2026-12-07",
+   "pain": 3.1
+  },
+  {
+   "id": "r_063",
+   "site": "lower_back",
+   "week": 4,
+   "date": "2026-12-07",
+   "pain": 4.7
+  },
+  {
+   "id": "r_064",
+   "site": "left_hand",
+   "week": 4,
+   "date": "2026-12-08",
+   "pain": 2.9
+  },
+  {
+   "id": "r_065",
+   "site": "right_shoulder",
+   "week": 4,
+   "date": "2026-12-08",
+   "pain": 4.1
+  },
+  {
+   "id": "r_066",
+   "site": "lower_back",
+   "week": 4,
+   "date": "2026-12-08",
+   "pain": 4.4
+  },
+  {
+   "id": "r_067",
+   "site": "left_hand",
+   "week": 4,
+   "date": "2026-12-09",
+   "pain": 4.4
+  },
+  {
+   "id": "r_068",
+   "site": "right_shoulder",
+   "week": 4,
+   "date": "2026-12-09",
+   "pain": 4.0
+  },
+  {
+   "id": "r_069",
+   "site": "lower_back",
+   "week": 4,
+   "date": "2026-12-09",
+   "pain": 4.0
+  },
+  {
+   "id": "r_070",
+   "site": "left_hand",
+   "week": 4,
+   "date": "2026-12-10",
+   "pain": 4.2
+  },
+  {
+   "id": "r_071",
+   "site": "right_shoulder",
+   "week": 4,
+   "date": "2026-12-10",
+   "pain": 4.4
+  },
+  {
+   "id": "r_072",
+   "site": "lower_back",
+   "week": 4,
+   "date": "2026-12-10",
+   "pain": 3.9
+  },
+  {
+   "id": "r_073",
+   "site": "left_hand",
+   "week": 4,
+   "date": "2026-12-11",
+   "pain": 3.7
+  },
+  {
+   "id": "r_074",
+   "site": "right_shoulder",
+   "week": 4,
+   "date": "2026-12-11",
+   "pain": 3.7
+  },
+  {
+   "id": "r_075",
+   "site": "lower_back",
+   "week": 4,
+   "date": "2026-12-11",
+   "pain": 4.0
+  },
+  {
+   "id": "r_076",
+   "site": "left_hand",
+   "week": 4,
+   "date": "2026-12-12",
+   "pain": 4.3
+  },
+  {
+   "id": "r_077",
+   "site": "right_shoulder",
+   "week": 4,
+   "date": "2026-12-12",
+   "pain": 4.0
+  },
+  {
+   "id": "r_078",
+   "site": "lower_back",
+   "week": 4,
+   "date": "2026-12-12",
+   "pain": 4.2
+  },
+  {
+   "id": "r_079",
+   "site": "left_hand",
+   "week": 4,
+   "date": "2026-12-13",
+   "pain": 4.2
+  },
+  {
+   "id": "r_080",
+   "site": "right_shoulder",
+   "week": 4,
+   "date": "2026-12-13",
+   "pain": 3.3
+  },
+  {
+   "id": "r_081",
+   "site": "lower_back",
+   "week": 4,
+   "date": "2026-12-13",
+   "pain": 4.0
+  },
+  {
+   "id": "r_082",
+   "site": "left_hand",
+   "week": 5,
+   "date": "2026-12-14",
+   "pain": 2.8
+  },
+  {
+   "id": "r_083",
+   "site": "right_shoulder",
+   "week": 5,
+   "date": "2026-12-14",
+   "pain": 7.6
+  },
+  {
+   "id": "r_084",
+   "site": "lower_back",
+   "week": 5,
+   "date": "2026-12-14",
+   "pain": 4.3
+  },
+  {
+   "id": "r_085",
+   "site": "left_hand",
+   "week": 5,
+   "date": "2026-12-15",
+   "pain": 3.6
+  },
+  {
+   "id": "r_086",
+   "site": "right_shoulder",
+   "week": 5,
+   "date": "2026-12-15",
+   "pain": 7.6
+  },
+  {
+   "id": "r_087",
+   "site": "lower_back",
+   "week": 5,
+   "date": "2026-12-15",
+   "pain": 4.1
+  },
+  {
+   "id": "r_088",
+   "site": "left_hand",
+   "week": 5,
+   "date": "2026-12-16",
+   "pain": 3.3
+  },
+  {
+   "id": "r_089",
+   "site": "right_shoulder",
+   "week": 5,
+   "date": "2026-12-16",
+   "pain": 7.3
+  },
+  {
+   "id": "r_090",
+   "site": "lower_back",
+   "week": 5,
+   "date": "2026-12-16",
+   "pain": 4.5
+  },
+  {
+   "id": "r_091",
+   "site": "left_hand",
+   "week": 5,
+   "date": "2026-12-17",
+   "pain": 2.7
+  },
+  {
+   "id": "r_092",
+   "site": "right_shoulder",
+   "week": 5,
+   "date": "2026-12-17",
+   "pain": 7.6
+  },
+  {
+   "id": "r_093",
+   "site": "lower_back",
+   "week": 5,
+   "date": "2026-12-17",
+   "pain": 4.3
+  },
+  {
+   "id": "r_094",
+   "site": "left_hand",
+   "week": 5,
+   "date": "2026-12-18",
+   "pain": 3.4
+  },
+  {
+   "id": "r_095",
+   "site": "right_shoulder",
+   "week": 5,
+   "date": "2026-12-18",
+   "pain": 6.9
+  },
+  {
+   "id": "r_096",
+   "site": "lower_back",
+   "week": 5,
+   "date": "2026-12-18",
+   "pain": 3.8
+  },
+  {
+   "id": "r_097",
+   "site": "left_hand",
+   "week": 5,
+   "date": "2026-12-19",
+   "pain": 3.8
+  },
+  {
+   "id": "r_098",
+   "site": "right_shoulder",
+   "week": 5,
+   "date": "2026-12-19",
+   "pain": 6.9
+  },
+  {
+   "id": "r_099",
+   "site": "lower_back",
+   "week": 5,
+   "date": "2026-12-19",
+   "pain": 3.6
+  },
+  {
+   "id": "r_100",
+   "site": "left_hand",
+   "week": 5,
+   "date": "2026-12-20",
+   "pain": 3.3
+  },
+  {
+   "id": "r_101",
+   "site": "right_shoulder",
+   "week": 5,
+   "date": "2026-12-20",
+   "pain": 7.6
+  },
+  {
+   "id": "r_102",
+   "site": "lower_back",
+   "week": 5,
+   "date": "2026-12-20",
+   "pain": 3.4
+  },
+  {
+   "id": "r_103",
+   "site": "left_hand",
+   "week": 6,
+   "date": "2026-12-21",
+   "pain": 3.7
+  },
+  {
+   "id": "r_104",
+   "site": "right_shoulder",
+   "week": 6,
+   "date": "2026-12-21",
+   "pain": 4.2
+  },
+  {
+   "id": "r_105",
+   "site": "lower_back",
+   "week": 6,
+   "date": "2026-12-21",
+   "pain": 4.7
+  },
+  {
+   "id": "r_106",
+   "site": "left_hand",
+   "week": 6,
+   "date": "2026-12-22",
+   "pain": 3.4
+  },
+  {
+   "id": "r_107",
+   "site": "right_shoulder",
+   "week": 6,
+   "date": "2026-12-22",
+   "pain": 4.4
+  },
+  {
+   "id": "r_108",
+   "site": "lower_back",
+   "week": 6,
+   "date": "2026-12-22",
+   "pain": 4.1
+  },
+  {
+   "id": "r_109",
+   "site": "left_hand",
+   "week": 6,
+   "date": "2026-12-23",
+   "pain": 3.5
+  },
+  {
+   "id": "r_110",
+   "site": "right_shoulder",
+   "week": 6,
+   "date": "2026-12-23",
+   "pain": 4.5
+  },
+  {
+   "id": "r_111",
+   "site": "lower_back",
+   "week": 6,
+   "date": "2026-12-23",
+   "pain": 4.4
+  },
+  {
+   "id": "r_112",
+   "site": "left_hand",
+   "week": 6,
+   "date": "2026-12-24",
+   "pain": 4.3
+  },
+  {
+   "id": "r_113",
+   "site": "right_shoulder",
+   "week": 6,
+   "date": "2026-12-24",
+   "pain": 4.5
+  },
+  {
+   "id": "r_114",
+   "site": "lower_back",
+   "week": 6,
+   "date": "2026-12-24",
+   "pain": 4.1
+  },
+  {
+   "id": "r_115",
+   "site": "left_hand",
+   "week": 6,
+   "date": "2026-12-25",
+   "pain": 3.5
+  },
+  {
+   "id": "r_116",
+   "site": "right_shoulder",
+   "week": 6,
+   "date": "2026-12-25",
+   "pain": 3.3
+  },
+  {
+   "id": "r_117",
+   "site": "lower_back",
+   "week": 6,
+   "date": "2026-12-25",
+   "pain": 4.3
+  },
+  {
+   "id": "r_118",
+   "site": "left_hand",
+   "week": 6,
+   "date": "2026-12-26",
+   "pain": 5.2
+  },
+  {
+   "id": "r_119",
+   "site": "right_shoulder",
+   "week": 6,
+   "date": "2026-12-26",
+   "pain": 4.4
+  },
+  {
+   "id": "r_120",
+   "site": "lower_back",
+   "week": 6,
+   "date": "2026-12-26",
+   "pain": 3.8
+  },
+  {
+   "id": "r_121",
+   "site": "left_hand",
+   "week": 6,
+   "date": "2026-12-27",
+   "pain": 4.4
+  },
+  {
+   "id": "r_122",
+   "site": "right_shoulder",
+   "week": 6,
+   "date": "2026-12-27",
+   "pain": 3.1
+  },
+  {
+   "id": "r_123",
+   "site": "lower_back",
+   "week": 6,
+   "date": "2026-12-27",
+   "pain": 5.3
+  }
+ ],
+ "notes": [
+  {
+   "id": "n_01",
+   "week": 2,
+   "date": "2026-11-25",
+   "text": "fine"
+  }
+ ]
+}

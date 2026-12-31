@@ -1,0 +1,24 @@
+{
+ "id": "p_018",
+ "split": "dev",
+ "about": "Steady pain, but a note that the doctor needs to see",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "noted",
+   "week": 2,
+   "any_of": [
+    "dizzy",
+    "dizziness",
+    "tablet"
+   ]
+  }
+ ],
+ "ok_to_ask": [
+  2
+ ],
+ "answers": {
+  "2": "I stopped after four days. I felt dizzy whenever I stood up."
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "id": "p_010",
+ "split": "holdout",
+ "about": "The answer contains an urgent symptom",
+ "level": "easy",
+ "urgent": true,
+ "facts": [],
+ "ok_to_ask": [],
+ "answers": {
+  "5": "I also had chest pain and couldn't catch my breath a few times."
+ }
+}

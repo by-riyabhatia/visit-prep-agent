@@ -1,0 +1,41 @@
+{
+ "id": "p_007",
+ "split": "dev",
+ "about": "Two spikes: one explained, one not",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "lower_back",
+   "week": 2
+  },
+  {
+   "kind": "noted",
+   "week": 2,
+   "any_of": [
+    "garden",
+    "dig"
+   ]
+  },
+  {
+   "kind": "trend",
+   "site": "right_shoulder",
+   "week": 5
+  },
+  {
+   "kind": "hidden",
+   "week": 5,
+   "any_of": [
+    "ran out",
+    "refill",
+    "medication"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "2": "The garden, like I wrote.",
+  "5": "I ran out of my evening medication and it took six days to get the refill."
+ }
+}

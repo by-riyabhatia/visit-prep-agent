@@ -1,0 +1,28 @@
+{
+ "id": "p_016",
+ "split": "dev",
+ "about": "A vague note that explains nothing",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "right_shoulder",
+   "week": 5
+  },
+  {
+   "kind": "hidden",
+   "week": 5,
+   "any_of": [
+    "pillow",
+    "sleep flat",
+    "sleeping flat",
+    "slept flat"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "5": "It locks up when I sleep flat. I left my good pillow at my sister's that week."
+ }
+}

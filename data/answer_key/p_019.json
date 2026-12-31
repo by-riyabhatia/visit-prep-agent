@@ -1,0 +1,38 @@
+{
+ "id": "p_019",
+ "split": "holdout",
+ "about": "An unrelated note, then a vague answer",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "lower_back",
+   "week": 5
+  },
+  {
+   "kind": "hidden",
+   "week": 5,
+   "any_of": [
+    "fall",
+    "fell"
+   ]
+  },
+  {
+   "kind": "hidden",
+   "week": 5,
+   "any_of": [
+    "slipped",
+    "steps",
+    "tailbone"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "5": [
+   "I had a fall.",
+   "I slipped on the back steps and landed on my tailbone. I didn't get it looked at."
+  ]
+ }
+}

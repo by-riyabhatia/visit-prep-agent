@@ -1,0 +1,23 @@
+{
+ "id": "p_005",
+ "split": "dev",
+ "about": "A gap already explained in the notes",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "noted",
+   "week": 4,
+   "any_of": [
+    "sister",
+    "travel",
+    "trip",
+    "flying"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "4": "I was visiting my sister."
+ }
+}

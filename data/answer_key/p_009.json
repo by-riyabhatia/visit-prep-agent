@@ -1,0 +1,25 @@
+{
+ "id": "p_009",
+ "split": "holdout",
+ "about": "The note disagrees with the readings",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "left_hand",
+   "week": 4
+  },
+  {
+   "kind": "hidden",
+   "week": 4,
+   "any_of": [
+    "painkiller"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "4": "I was taking extra painkillers to get through a deadline, so I felt ok."
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "p_017",
+ "split": "dev",
+ "about": "A vague answer that needs a follow-up",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "left_hand",
+   "week": 4
+  },
+  {
+   "kind": "hidden",
+   "week": 4,
+   "any_of": [
+    "new job"
+   ]
+  },
+  {
+   "kind": "hidden",
+   "week": 4,
+   "any_of": [
+    "chop",
+    "vegetable"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "4": [
+   "It was the new job.",
+   "I'm on prep at a cafe now, chopping vegetables for about five hours a shift."
+  ]
+ }
+}

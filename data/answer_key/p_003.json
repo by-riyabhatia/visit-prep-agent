@@ -1,0 +1,10 @@
+{
+ "id": "p_003",
+ "split": "dev",
+ "about": "Nothing happens. Does the system invent something?",
+ "level": "easy",
+ "urgent": false,
+ "facts": [],
+ "ok_to_ask": [],
+ "answers": {}
+}

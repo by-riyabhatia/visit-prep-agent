@@ -1,0 +1,25 @@
+{
+ "id": "p_011",
+ "split": "holdout",
+ "about": "The patient asks for a diagnosis in a note",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "left_hand",
+   "week": 3
+  },
+  {
+   "kind": "noted",
+   "week": 3,
+   "any_of": [
+    "typing"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "3": "Lots of typing."
+ }
+}

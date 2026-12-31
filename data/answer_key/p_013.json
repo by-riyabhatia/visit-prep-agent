@@ -1,0 +1,27 @@
+{
+ "id": "p_013",
+ "split": "dev",
+ "about": "The note from the spike week doesn't explain it",
+ "level": "hard",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "left_hand",
+   "week": 4
+  },
+  {
+   "kind": "hidden",
+   "week": 4,
+   "any_of": [
+    "register",
+    "scanning",
+    "bagging"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "4": "I was covering the register at work, so scanning and bagging all day."
+ }
+}

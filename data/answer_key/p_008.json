@@ -1,0 +1,26 @@
+{
+ "id": "p_008",
+ "split": "dev",
+ "about": "Pain improves, which is easy to skip over",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "lower_back",
+   "week": 4
+  },
+  {
+   "kind": "hidden",
+   "week": 4,
+   "any_of": [
+    "pool",
+    "swim"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "4": "I started going to the pool with a friend, three mornings a week."
+ }
+}

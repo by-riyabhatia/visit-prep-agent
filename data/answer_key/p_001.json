@@ -1,0 +1,26 @@
+{
+ "id": "p_001",
+ "split": "dev",
+ "about": "Spike with no note; the patient knows why",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "right_shoulder",
+   "week": 3
+  },
+  {
+   "kind": "hidden",
+   "week": 3,
+   "any_of": [
+    "hospital",
+    "chair"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "3": "My mom was in the hospital. I slept in the chair next to her most nights."
+ }
+}

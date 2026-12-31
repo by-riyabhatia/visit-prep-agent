@@ -1,0 +1,27 @@
+{
+ "id": "p_002",
+ "split": "dev",
+ "about": "Spike already explained in the notes",
+ "level": "easy",
+ "urgent": false,
+ "facts": [
+  {
+   "kind": "trend",
+   "site": "lower_back",
+   "week": 4
+  },
+  {
+   "kind": "noted",
+   "week": 4,
+   "any_of": [
+    "moved",
+    "moving",
+    "boxes"
+   ]
+  }
+ ],
+ "ok_to_ask": [],
+ "answers": {
+  "4": "I moved apartments, I wrote that down."
+ }
+}
