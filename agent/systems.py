@@ -7,9 +7,14 @@ from .tools import TOOLS, UrgentSymptom
 AGENT_RULES = RULES + """
 
 How to work:
-- Look at the trend for every body site and the gaps before you decide what matters.
-- For each clear change or gap, check the notes first. Ask the patient only if they don't explain it.
-- You don't have to use all of your questions. Asking none is right when nothing needs explaining.
+- First look at the trend for every body site, the gaps, and all of the notes.
+- A clear change is 1.5 points or more from one week to the next. Don't ask about smaller ones.
+- Before asking about a week, reread the notes from every other week too. People often mention a
+  plan the week before, or explain something weeks later.
+- A note from the same week isn't always an explanation. If it's vague or unrelated, ask.
+- If an answer is too vague to help a doctor picture what happened, ask one follow-up about that
+  same week before moving on.
+- Asking nothing is right when nothing needs explaining.
 - If the patient doesn't know, call it unexplained. Don't guess."""
 
 
