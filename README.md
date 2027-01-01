@@ -29,7 +29,7 @@ see [Two scoring bugs](#two-scoring-bugs).
 On the 14 development patients, the agent found 24/24 hidden facts and `rule_all` found 21/24. That gap came from
 one patient written to need a follow-up question, so I trust the holdout more.
 
-## What I'd ship
+## What I would like to test next
 
 I'd start with `rule_all`, because it's cheaper, predictable and easy to test. Its weakness is that it can't
 follow up on a vague answer, which is what the agent does best. So the next version I'd build combines them:
