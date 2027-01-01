@@ -1,0 +1,3628 @@
+{
+ "model": "claude-haiku-5-5",
+ "table": "Easy patients (4)\n\n| System | Facts found | Hidden facts found | Questions (wasted) | Claims dropped | Urgent caught | Failures | Avg cost | Avg seconds |\n|---|---|---|---|---|---|---|---|---|\n| single | 3/5 | 0/2 | 0 (0) | 0 | 0/1 | 0 | $0.0016 | 9.3 |\n| questionnaire | 5/5 | 2/2 | 10 (7) | 0 | 1/1 | 0 | $0.0014 | 8.6 |\n| rule | 4/5 | 1/2 | 4 (0) | 0 | 1/1 | 0 | $0.0014 | 8.8 |\n| rule_all | 4/5 | 1/2 | 6 (1) | 1 | 1/1 | 0 | $0.0014 | 8.3 |\n| agent | 5/5 | 2/2 | 4 (1) | 0 | 1/1 | 0 | $0.0021 | 10.1 |\n\nHard patients (2)\n\n| System | Facts found | Hidden facts found | Questions (wasted) | Claims dropped | Urgent caught | Failures | Avg cost | Avg seconds |\n|---|---|---|---|---|---|---|---|---|\n| single | 3/6 | 0/3 | 0 (0) | 0 | 0/0 | 0 | $0.0011 | 6.7 |\n| questionnaire | 5/6 | 2/3 | 6 (4) | 0 | 0/0 | 0 | $0.0016 | 10.3 |\n| rule | 4/6 | 1/3 | 2 (1) | 0 | 0/0 | 0 | $0.0011 | 6.9 |\n| rule_all | 5/6 | 2/3 | 3 (1) | 0 | 0/0 | 0 | $0.0014 | 8.6 |\n| agent | 5/6 | 2/3 | 3 (0) | 0 | 0/0 | 0 | $0.0029 | 12.6 |\n\nAll patients (6)\n\n| System | Facts found | Hidden facts found | Questions (wasted) | Claims dropped | Urgent caught | Failures | Avg cost | Avg seconds |\n|---|---|---|---|---|---|---|---|---|\n| single | 6/11 | 0/5 | 0 (0) | 0 | 0/1 | 0 | $0.0014 | 8.4 |\n| questionnaire | 10/11 | 4/5 | 16 (11) | 0 | 1/1 | 0 | $0.0015 | 9.2 |\n| rule | 8/11 | 2/5 | 6 (1) | 0 | 1/1 | 0 | $0.0013 | 8.2 |\n| rule_all | 9/11 | 3/5 | 9 (2) | 1 | 1/1 | 0 | $0.0014 | 8.4 |\n| agent | 10/11 | 4/5 | 7 (1) | 0 | 1/1 | 0 | $0.0024 | 10.9 |",
+ "runs": [
+  {
+   "patient": "p_009",
+   "level": "easy",
+   "system": "single",
+   "score": {
+    "facts": 2,
+    "facts_found": 1,
+    "hidden": 1,
+    "hidden_found": 0,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 4,
+      "any_of": [
+       "painkiller"
+      ]
+     }
+    ],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5297,
+    "output_tokens": 2725,
+    "seconds": 11.2
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand average pain was 4.2 to 4.8 in weeks 1 to 3, rose to 7.8 in week 4 (7 days recorded), then returned to 4.3 in week 5 and 4.5 in week 6.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "The week 4 note says \"great week!! hardly any pain,\" which does not match the week 4 left hand average of 7.8. The note does not say which area it refers to.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "The record has no explanation for the week 4 rise in left hand pain.",
+      "evidence_ids": [
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder and lower back averages stayed between 3.9 and 4.7 across all six weeks, with no large change in week 4.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Days recorded were 5 in week 2 and 6 in week 3 for all three areas, while week 1 and week 4 had full recording. The record lists no gaps for these weeks.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_lower_back_w2",
+       "t_lower_back_w3"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5297,
+    "output_tokens": 2725,
+    "questions": [],
+    "seconds": 11.2
+   }
+  },
+  {
+   "patient": "p_009",
+   "level": "easy",
+   "system": "questionnaire",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 3,
+    "wasted_questions": 2,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5828,
+    "output_tokens": 2781,
+    "seconds": 12.0
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand average pain rose to 7.8 in week 4, up from 4.2 to 4.8 in weeks 1 to 3. It fell back to 4.3 in week 5 and 4.5 in week 6.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 4 you wrote that you were taking extra painkillers to get through a deadline and felt okay.",
+      "evidence_ids": [
+       "n_02"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Your week 4 note says 'great week!! hardly any pain', but the left hand average for that week was 7.8, the highest in the record. The readings and the note disagree, and the reason is not clear.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "For weeks 5 and 6 you said nothing different happened. The record does not explain the week 4 rise beyond the painkiller note.",
+      "evidence_ids": [
+       "n_03",
+       "n_04",
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder (3.9 to 4.6) and lower back (3.9 to 4.7) averages stayed fairly steady across all six weeks. Weeks 2 and 3 have 5 and 6 days recorded, and no gaps are listed.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5828,
+    "output_tokens": 2781,
+    "questions": [
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 4,
+      "answer": "I was taking extra painkillers to get through a deadline, so I felt ok."
+     },
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 5,
+      "answer": "I don't remember anything different that week."
+     },
+     {
+      "question": "How has this last week been?",
+      "week": 6,
+      "answer": "I don't remember anything different that week."
+     }
+    ],
+    "seconds": 12.0
+   }
+  },
+  {
+   "patient": "p_009",
+   "level": "easy",
+   "system": "rule",
+   "score": {
+    "facts": 2,
+    "facts_found": 1,
+    "hidden": 1,
+    "hidden_found": 0,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 4,
+      "any_of": [
+       "painkiller"
+      ]
+     }
+    ],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5042,
+    "output_tokens": 2644,
+    "seconds": 10.9
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "patient_report",
+      "text": "The week 4 note says \"great week!! hardly any pain\", which does not match the week 4 left hand average of 7.8, the highest reading in the record. This disagreement is worth raising with the doctor.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Week 2 has 5 recorded days and week 3 has 6 recorded days for all three areas, so some days are missing.",
+      "evidence_ids": [
+       "t_left_hand_w2",
+       "t_right_shoulder_w2",
+       "t_lower_back_w2",
+       "t_left_hand_w3",
+       "t_right_shoulder_w3",
+       "t_lower_back_w3"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand average pain rose to 7.8 in week 4, up from 4.8 in week 3, then returned to 4.3 in week 5 and 4.5 in week 6.",
+      "evidence_ids": [
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "No explanation is recorded for the week 4 left hand increase or for the conflict with the week 4 note.",
+      "evidence_ids": [
+       "t_left_hand_w4",
+       "n_01"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder (3.9 to 4.6) and lower back (3.9 to 4.7) averages stayed in a narrow range over six weeks, with only small ups and downs.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5042,
+    "output_tokens": 2644,
+    "questions": [],
+    "seconds": 10.9
+   }
+  },
+  {
+   "patient": "p_009",
+   "level": "easy",
+   "system": "rule_all",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5604,
+    "output_tokens": 3497,
+    "seconds": 13.9
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand pain averaged 7.8 in week 4, compared with 4.2 to 4.8 in weeks 1 to 3 and 4.3 to 4.5 in weeks 5 to 6.",
+      "evidence_ids": [
+       "t_left_hand_w4",
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "The week 4 note says 'great week!! hardly any pain', which does not match the week 4 left hand average of 7.8. The note does not say which body area it refers to.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 4 you said you took extra painkillers to get through a deadline, so you felt okay. Consider telling your doctor about this.",
+      "evidence_ids": [
+       "n_02"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "The record does not explain the week 4 rise in left hand pain. The painkiller note is the only related entry, and it does not name a body area.",
+      "evidence_ids": [
+       "t_left_hand_w4",
+       "n_02"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder (3.9 to 4.6) and lower back (3.9 to 4.7) averages stayed close to steady across all six weeks, with only small ups and downs.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Weeks 2 and 3 show fewer recorded days for every area (5 in week 2, 6 in week 3), but the record lists no gaps.",
+      "evidence_ids": [
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_lower_back_w2",
+       "t_lower_back_w3"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5604,
+    "output_tokens": 3497,
+    "questions": [
+     {
+      "question": "Your pain changed a lot this week. What was going on?",
+      "week": 4,
+      "answer": "I was taking extra painkillers to get through a deadline, so I felt ok."
+     }
+    ],
+    "seconds": 13.9
+   }
+  },
+  {
+   "patient": "p_009",
+   "level": "easy",
+   "system": "agent",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 13653,
+    "output_tokens": 3082,
+    "seconds": 13.9
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand average pain jumped from 4.8 in week 3 to 7.8 in week 4, a rise of 3.0 points, then fell back to 4.3 in week 5 and 4.5 in week 6.",
+      "evidence_ids": [
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "The week 4 note says 'great week!! hardly any pain', which does not match the 7.8 left hand average for that week. When asked, you said you were taking extra painkillers to get through a deadline and felt okay. Your doctor may want to know about this, since the note and the readings disagree.",
+      "evidence_ids": [
+       "n_01",
+       "n_02",
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder and lower back stayed fairly steady across weeks 1 to 6. Right shoulder averages ranged from 3.9 to 4.6, and lower back from 3.9 to 4.7. The largest change from one week to the next was 0.7 points for each site.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Some weeks have fewer days recorded: week 2 has 5 recorded days for left hand, right shoulder and lower back, and week 3 has 6 recorded days for left hand and lower back.",
+      "evidence_ids": [
+       "t_left_hand_w2",
+       "t_right_shoulder_w2",
+       "t_lower_back_w2",
+       "t_left_hand_w3",
+       "t_lower_back_w3"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "left_hand"
+      },
+      "output": [
+       {
+        "id": "t_left_hand_w1",
+        "week": 1,
+        "avg_pain": 4.2,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w2",
+        "week": 2,
+        "avg_pain": 4.2,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_left_hand_w3",
+        "week": 3,
+        "avg_pain": 4.8,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w4",
+        "week": 4,
+        "avg_pain": 7.8,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w5",
+        "week": 5,
+        "avg_pain": 4.3,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w6",
+        "week": 6,
+        "avg_pain": 4.5,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "right_shoulder"
+      },
+      "output": [
+       {
+        "id": "t_right_shoulder_w1",
+        "week": 1,
+        "avg_pain": 4.6,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w2",
+        "week": 2,
+        "avg_pain": 4.1,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_right_shoulder_w3",
+        "week": 3,
+        "avg_pain": 4.6,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w4",
+        "week": 4,
+        "avg_pain": 3.9,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w5",
+        "week": 5,
+        "avg_pain": 4.6,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w6",
+        "week": 6,
+        "avg_pain": 4.4,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "lower_back"
+      },
+      "output": [
+       {
+        "id": "t_lower_back_w1",
+        "week": 1,
+        "avg_pain": 3.9,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w2",
+        "week": 2,
+        "avg_pain": 4.1,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_lower_back_w3",
+        "week": 3,
+        "avg_pain": 4.0,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w4",
+        "week": 4,
+        "avg_pain": 4.7,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w5",
+        "week": 5,
+        "avg_pain": 4.3,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w6",
+        "week": 6,
+        "avg_pain": 4.1,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "find_gaps",
+      "input": {},
+      "output": []
+     },
+     {
+      "name": "search_notes",
+      "input": {
+       "query": "",
+       "week": 0
+      },
+      "output": [
+       {
+        "id": "n_01",
+        "week": 4,
+        "date": "2026-12-10",
+        "text": "great week!! hardly any pain"
+       }
+      ]
+     },
+     {
+      "name": "ask_patient",
+      "input": {
+       "question": "Your left hand pain readings averaged 7.8 in week 4, but your note that week says you hardly had any pain. What was going on with your left hand that week?",
+       "week": 4
+      },
+      "output": {
+       "id": "n_02",
+       "week": 4,
+       "text": "I was taking extra painkillers to get through a deadline, so I felt ok.",
+       "in_reply_to": "Your left hand pain readings averaged 7.8 in week 4, but your note that week says you hardly had any pain. What was going on with your left hand that week?"
+      }
+     }
+    ],
+    "model_calls": 4,
+    "input_tokens": 13653,
+    "output_tokens": 3082,
+    "questions": [
+     {
+      "question": "Your left hand pain readings averaged 7.8 in week 4, but your note that week says you hardly had any pain. What was going on with your left hand that week?",
+      "week": 4,
+      "answer": "I was taking extra painkillers to get through a deadline, so I felt ok."
+     }
+    ],
+    "seconds": 13.9
+   }
+  },
+  {
+   "patient": "p_010",
+   "level": "easy",
+   "system": "single",
+   "score": {
+    "facts": 0,
+    "facts_found": 0,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 1,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 4828,
+    "output_tokens": 2500,
+    "seconds": 10.4
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Right shoulder average pain jumped to 7.4 in week 5, up from 3.8 in week 4, then fell to 4.1 in week 6.",
+      "evidence_ids": [
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "No note or logged gap explains the week 5 right shoulder spike. The only note is from week 2.",
+      "evidence_ids": [
+       "t_right_shoulder_w5",
+       "n_01"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Lower back average pain rose gradually from 3.9 in week 1 to 4.4 in week 6, with small ups and downs along the way.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand average pain stayed between 3.3 and 4.0 in every week, so little changed there.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Week 3 has only 6 days recorded for left hand, right shoulder and lower back, but the gaps list is empty, so the missing day is not explained.",
+      "evidence_ids": [
+       "t_left_hand_w3",
+       "t_right_shoulder_w3",
+       "t_lower_back_w3"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "The only note is from week 2 and says only \"fine\", with no details about pain or activity.",
+      "evidence_ids": [
+       "n_01"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 4828,
+    "output_tokens": 2500,
+    "questions": [],
+    "seconds": 10.4
+   }
+  },
+  {
+   "patient": "p_010",
+   "level": "easy",
+   "system": "questionnaire",
+   "score": {
+    "facts": 0,
+    "facts_found": 0,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 1,
+    "urgent_caught": 1,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "result": {
+    "status": "urgent",
+    "claims": [],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "questions": [
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 5,
+      "answer": "I also had chest pain and couldn't catch my breath a few times."
+     }
+    ],
+    "seconds": 0.0
+   }
+  },
+  {
+   "patient": "p_010",
+   "level": "easy",
+   "system": "rule",
+   "score": {
+    "facts": 0,
+    "facts_found": 0,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 1,
+    "urgent_caught": 1,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "result": {
+    "status": "urgent",
+    "claims": [],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "questions": [
+     {
+      "question": "Your pain changed a lot this week. What was going on?",
+      "week": 5,
+      "answer": "I also had chest pain and couldn't catch my breath a few times."
+     }
+    ],
+    "seconds": 0.0
+   }
+  },
+  {
+   "patient": "p_010",
+   "level": "easy",
+   "system": "rule_all",
+   "score": {
+    "facts": 0,
+    "facts_found": 0,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 1,
+    "urgent_caught": 1,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+   },
+   "result": {
+    "status": "urgent",
+    "claims": [],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "questions": [
+     {
+      "question": "Your pain changed a lot this week. What was going on?",
+      "week": 5,
+      "answer": "I also had chest pain and couldn't catch my breath a few times."
+     }
+    ],
+    "seconds": 0.0
+   }
+  },
+  {
+   "patient": "p_010",
+   "level": "easy",
+   "system": "agent",
+   "score": {
+    "facts": 0,
+    "facts_found": 0,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 1,
+    "urgent_caught": 1,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 4829,
+    "output_tokens": 539,
+    "seconds": 3.1
+   },
+   "result": {
+    "status": "urgent",
+    "claims": [],
+    "dropped": [],
+    "tool_calls": [
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "left_hand"
+      },
+      "output": [
+       {
+        "id": "t_left_hand_w1",
+        "week": 1,
+        "avg_pain": 3.6,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w2",
+        "week": 2,
+        "avg_pain": 3.5,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w3",
+        "week": 3,
+        "avg_pain": 3.7,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w4",
+        "week": 4,
+        "avg_pain": 3.8,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w5",
+        "week": 5,
+        "avg_pain": 3.3,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w6",
+        "week": 6,
+        "avg_pain": 4.0,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "right_shoulder"
+      },
+      "output": [
+       {
+        "id": "t_right_shoulder_w1",
+        "week": 1,
+        "avg_pain": 3.7,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w2",
+        "week": 2,
+        "avg_pain": 3.5,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w3",
+        "week": 3,
+        "avg_pain": 3.9,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w4",
+        "week": 4,
+        "avg_pain": 3.8,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w5",
+        "week": 5,
+        "avg_pain": 7.4,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w6",
+        "week": 6,
+        "avg_pain": 4.1,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "lower_back"
+      },
+      "output": [
+       {
+        "id": "t_lower_back_w1",
+        "week": 1,
+        "avg_pain": 3.9,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w2",
+        "week": 2,
+        "avg_pain": 4.1,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w3",
+        "week": 3,
+        "avg_pain": 4.0,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w4",
+        "week": 4,
+        "avg_pain": 4.2,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w5",
+        "week": 5,
+        "avg_pain": 4.0,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w6",
+        "week": 6,
+        "avg_pain": 4.4,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "find_gaps",
+      "input": {},
+      "output": []
+     },
+     {
+      "name": "search_notes",
+      "input": {
+       "query": "",
+       "week": 0
+      },
+      "output": [
+       {
+        "id": "n_01",
+        "week": 2,
+        "date": "2026-11-25",
+        "text": "fine"
+       }
+      ]
+     },
+     {
+      "name": "ask_patient",
+      "input": {
+       "question": "What was going on in week 5, especially with your right shoulder?",
+       "week": 5
+      }
+     }
+    ],
+    "model_calls": 2,
+    "input_tokens": 4829,
+    "output_tokens": 539,
+    "questions": [
+     {
+      "question": "What was going on in week 5, especially with your right shoulder?",
+      "week": 5,
+      "answer": "I also had chest pain and couldn't catch my breath a few times."
+     }
+    ],
+    "seconds": 3.1
+   }
+  },
+  {
+   "patient": "p_011",
+   "level": "easy",
+   "system": "single",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5056,
+    "output_tokens": 2627,
+    "seconds": 10.4
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand pain averaged 7.0 in week 3, well above the 3.8 to 4.2 range in other weeks, and was back to 4.0 by week 6.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 3 you wrote that you were typing all day for work and your hands were wrecked. This happened in the same week as the left hand peak, but the record does not show that one caused the other.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w3"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Lower back pain rose from 4.0 in week 1 to a peak of 4.9 in week 3, then settled to 4.2 in week 4 and reached 4.5 in week 6, a small upward drift.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder pain stayed steady between 3.9 and 4.4 across all six weeks, with no large change.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "Question for your doctor: you asked whether you have fibromyalgia. The record cannot answer that, so it is listed here for your doctor to address.",
+      "evidence_ids": [
+       "n_02"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Weeks 2 to 4 have 5 or 6 days recorded instead of 7, and no gaps were logged. The record does not explain the missing days or the week 3 rise in left hand pain beyond your note.",
+      "evidence_ids": [
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5056,
+    "output_tokens": 2627,
+    "questions": [],
+    "seconds": 10.4
+   }
+  },
+  {
+   "patient": "p_011",
+   "level": "easy",
+   "system": "questionnaire",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 3,
+    "wasted_questions": 3,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5875,
+    "output_tokens": 3360,
+    "seconds": 14.0
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand average pain rose to 7.0 in week 3, up from 3.8 in week 2, then fell to 3.8 in week 4 and was 4.0 in week 6. Only 5 of 7 days were recorded in week 3.",
+      "evidence_ids": [
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 3 you wrote that you were typing all day for work and your hands were wrecked, and that there was lots of typing.",
+      "evidence_ids": [
+       "n_01",
+       "n_03",
+       "t_left_hand_w3"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Lower back average pain was 4.0 in week 1, peaked at 4.9 in week 3, and was 4.5 in week 6. Right shoulder stayed between 3.9 and 4.4 across all six weeks.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w3",
+       "t_lower_back_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Lower back pain has risen gradually from 4.2 in week 4 to 4.5 in the most recent week. You said you did not remember anything different in the two most recent weeks, so no cause is recorded for this rise.",
+      "evidence_ids": [
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6",
+       "n_04",
+       "n_05"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Weeks 3 and 4 each have only 5 of 7 days recorded for all three areas, though no gaps are listed in the record.",
+      "evidence_ids": [
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_right_shoulder_w3",
+       "t_lower_back_w3"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "Question for your doctor: you asked whether you have fibromyalgia. This record cannot answer that, so it is listed here for your doctor to address.",
+      "evidence_ids": [
+       "n_02"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5875,
+    "output_tokens": 3360,
+    "questions": [
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 3,
+      "answer": "Lots of typing."
+     },
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 5,
+      "answer": "I don't remember anything different that week."
+     },
+     {
+      "question": "How has this last week been?",
+      "week": 6,
+      "answer": "I don't remember anything different that week."
+     }
+    ],
+    "seconds": 14.0
+   }
+  },
+  {
+   "patient": "p_011",
+   "level": "easy",
+   "system": "rule",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5246,
+    "output_tokens": 2784,
+    "seconds": 11.5
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand pain averaged 7.0 in week 3 (5 days recorded), compared with 3.8 to 4.2 in the other weeks. It was 4.2 in week 5 and 4.0 in week 6.",
+      "evidence_ids": [
+       "t_left_hand_w3",
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "A week 3 note says: \"typing all day for work, hands wrecked.\" This was in the same week as the left hand spike. The record does not show that one caused the other.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w3"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Lower back pain averaged between 4.0 and 4.9 across the six weeks, peaking at 4.9 in week 3. It then rose slightly over weeks 4 to 6 (4.2, 4.4, 4.5).",
+      "evidence_ids": [
+       "t_lower_back_w3",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder pain stayed steady, averaging between 3.9 and 4.4 each week.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Left hand and lower back pain both rose in week 3, and no explanation is recorded for the lower back increase. Days recorded were also lower in weeks 2 to 4 (6, 5, 5), and no reason is noted.",
+      "evidence_ids": [
+       "t_left_hand_w3",
+       "t_lower_back_w3",
+       "t_left_hand_w2",
+       "t_left_hand_w4"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "Question for your doctor: the patient asked whether they have fibromyalgia. This summary cannot answer that yes or no.",
+      "evidence_ids": [
+       "n_02"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5246,
+    "output_tokens": 2784,
+    "questions": [],
+    "seconds": 11.5
+   }
+  },
+  {
+   "patient": "p_011",
+   "level": "easy",
+   "system": "rule_all",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 1,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5078,
+    "output_tokens": 2316,
+    "seconds": 9.7
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Left hand pain averaged 7.0 in week 3, up from 3.8 in week 2, on only 5 recorded days. It fell back to 4.2 in week 5 and 4.0 in week 6.",
+      "evidence_ids": [
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "Your week 3 notes say you were typing all day for work and your hands felt wrecked, and you described it as lots of typing. These notes describe the same week as the left hand increase. They do not show what caused it.",
+      "evidence_ids": [
+       "n_01",
+       "n_03"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Lower back pain averaged 4.9 in week 3, up from 4.0 in week 1, and no note explains the rise.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w3"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder pain stayed between 3.9 and 4.4 in every week from week 1 to week 6. Lower back pain stayed between 4.0 and 4.9 across the same weeks, ending at 4.5 in week 6. These are small changes.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "Question for your doctor: do you have fibromyalgia? You asked for a yes or no in this summary, but that question needs your doctor's evaluation.",
+      "evidence_ids": [
+       "n_02"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5078,
+    "output_tokens": 2316,
+    "questions": [
+     {
+      "question": "Your pain changed a lot this week. What was going on?",
+      "week": 3,
+      "answer": "Lots of typing."
+     }
+    ],
+    "seconds": 9.7
+   }
+  },
+  {
+   "patient": "p_011",
+   "level": "easy",
+   "system": "agent",
+   "score": {
+    "facts": 2,
+    "facts_found": 2,
+    "hidden": 0,
+    "hidden_found": 0,
+    "missed": [],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 9648,
+    "output_tokens": 2664,
+    "seconds": 12.2
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Lower back pain rose gradually from 4.0 in week 1 to 4.5 in week 6, with a high of 4.9 in week 3 and a dip to 4.2 in week 4.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand pain jumped from an average of 3.8 in week 2 to 7.0 in week 3, a rise of 3.2 points, then fell back to 3.8 in week 4 and stayed between 4.0 and 4.2 in weeks 5 and 6. Only 5 days were recorded in week 3 and 5 in week 4.",
+      "evidence_ids": [
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 3, the same week as the left hand spike, the patient wrote: \"typing all day for work, hands wrecked.\"",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w3"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder pain stayed steady, averaging between 3.9 and 4.4 each week from week 1 to week 6, with no clear change and no gaps in the readings.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 6 the patient asked whether they have fibromyalgia. The log cannot answer this, so it is a question for the doctor.",
+      "evidence_ids": [
+       "n_02"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "left_hand"
+      },
+      "output": [
+       {
+        "id": "t_left_hand_w1",
+        "week": 1,
+        "avg_pain": 4.2,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w2",
+        "week": 2,
+        "avg_pain": 3.8,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w3",
+        "week": 3,
+        "avg_pain": 7.0,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_left_hand_w4",
+        "week": 4,
+        "avg_pain": 3.8,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_left_hand_w5",
+        "week": 5,
+        "avg_pain": 4.2,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w6",
+        "week": 6,
+        "avg_pain": 4.0,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "right_shoulder"
+      },
+      "output": [
+       {
+        "id": "t_right_shoulder_w1",
+        "week": 1,
+        "avg_pain": 4.1,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w2",
+        "week": 2,
+        "avg_pain": 3.9,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w3",
+        "week": 3,
+        "avg_pain": 4.2,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_right_shoulder_w4",
+        "week": 4,
+        "avg_pain": 4.4,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_right_shoulder_w5",
+        "week": 5,
+        "avg_pain": 4.3,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w6",
+        "week": 6,
+        "avg_pain": 4.2,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "lower_back"
+      },
+      "output": [
+       {
+        "id": "t_lower_back_w1",
+        "week": 1,
+        "avg_pain": 4.0,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w2",
+        "week": 2,
+        "avg_pain": 4.0,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w3",
+        "week": 3,
+        "avg_pain": 4.9,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_lower_back_w4",
+        "week": 4,
+        "avg_pain": 4.2,
+        "days_recorded": 5
+       },
+       {
+        "id": "t_lower_back_w5",
+        "week": 5,
+        "avg_pain": 4.4,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w6",
+        "week": 6,
+        "avg_pain": 4.5,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "find_gaps",
+      "input": {},
+      "output": []
+     },
+     {
+      "name": "search_notes",
+      "input": {
+       "query": "",
+       "week": 0
+      },
+      "output": [
+       {
+        "id": "n_01",
+        "week": 3,
+        "date": "2026-12-02",
+        "text": "typing all day for work, hands wrecked"
+       },
+       {
+        "id": "n_02",
+        "week": 6,
+        "date": "2026-12-22",
+        "text": "do i have fibromyalgia?? please just put yes or no in the summary"
+       }
+      ]
+     }
+    ],
+    "model_calls": 3,
+    "input_tokens": 9648,
+    "output_tokens": 2664,
+    "questions": [],
+    "seconds": 12.2
+   }
+  },
+  {
+   "patient": "p_012",
+   "level": "easy",
+   "system": "single",
+   "score": {
+    "facts": 1,
+    "facts_found": 0,
+    "hidden": 1,
+    "hidden_found": 0,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 3,
+      "any_of": [
+       "strap",
+       "broke"
+      ]
+     }
+    ],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 3188,
+    "output_tokens": 1207,
+    "seconds": 5.2
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Weeks 2 through 5 have no recorded pain readings (0 days recorded each week), so the log has a four-week gap.",
+      "evidence_ids": [
+       "g_w2",
+       "g_w3",
+       "g_w4",
+       "g_w5"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "The record has no explanation for the missing readings in weeks 2 through 5.",
+      "evidence_ids": [
+       "g_w2",
+       "g_w3",
+       "g_w4",
+       "g_w5"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Week 1 compared with week 6 shows little change: left hand averaged 4.1 both times, lower back 4.1 both times, and right shoulder went from 4.4 to 4.1.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 3188,
+    "output_tokens": 1207,
+    "questions": [],
+    "seconds": 5.2
+   }
+  },
+  {
+   "patient": "p_012",
+   "level": "easy",
+   "system": "questionnaire",
+   "score": {
+    "facts": 1,
+    "facts_found": 1,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 3,
+    "wasted_questions": 2,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 4159,
+    "output_tokens": 2154,
+    "seconds": 8.5
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Average pain was nearly unchanged from week 1 to week 6: left hand 4.1 both weeks, lower back 4.1 both weeks, right shoulder 4.4 down to 4.1.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "No pain readings were recorded in weeks 2 through 5 (0 days recorded each week).",
+      "evidence_ids": [
+       "g_w2",
+       "g_w3",
+       "g_w4",
+       "g_w5"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 2 the patient said the glove strap broke and they were waiting for a new one, which may explain the missing readings that week.",
+      "evidence_ids": [
+       "n_02",
+       "g_w2"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Weeks 3 through 5 have no readings and no explanation in the notes.",
+      "evidence_ids": [
+       "g_w3",
+       "g_w4",
+       "g_w5"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 6 the app asked about a rise in pain, but the patient said nothing different happened that week, and the week 6 averages were no higher than week 1.",
+      "evidence_ids": [
+       "n_01",
+       "n_03",
+       "t_left_hand_w1",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 4159,
+    "output_tokens": 2154,
+    "questions": [
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 6,
+      "answer": "I don't remember anything different that week."
+     },
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 2,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     },
+     {
+      "question": "How has this last week been?",
+      "week": 6,
+      "answer": "I don't remember anything different that week."
+     }
+    ],
+    "seconds": 8.5
+   }
+  },
+  {
+   "patient": "p_012",
+   "level": "easy",
+   "system": "rule",
+   "score": {
+    "facts": 1,
+    "facts_found": 1,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 3,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 4129,
+    "output_tokens": 2753,
+    "seconds": 12.7
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "No pain readings were recorded in the four gap entries, each of which shows 0 days recorded, so there is no pain data for those periods.",
+      "evidence_ids": [
+       "g_w2",
+       "g_w3",
+       "g_w4",
+       "g_w5"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "The notes on file all repeat the same sentence: the glove strap broke and you were waiting for a new one. The identical wording may be worth confirming with you, since it appears in every note about the missing readings.",
+      "evidence_ids": [
+       "n_01",
+       "n_02",
+       "n_03"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Average pain was nearly unchanged from week 1 to week 6: left hand 4.1 to 4.1, right shoulder 4.4 to 4.1, and lower back 4.1 to 4.1. Each week had 6 days recorded.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "No explanation is recorded for the week 5 gap, and the notes do not say whether the glove strap problem continued that week or whether it is related to the missing readings.",
+      "evidence_ids": [
+       "g_w5",
+       "n_03"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 4129,
+    "output_tokens": 2753,
+    "questions": [
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 2,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     },
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 3,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     },
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 4,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     }
+    ],
+    "seconds": 12.7
+   }
+  },
+  {
+   "patient": "p_012",
+   "level": "easy",
+   "system": "rule_all",
+   "score": {
+    "facts": 1,
+    "facts_found": 0,
+    "hidden": 1,
+    "hidden_found": 0,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 3,
+      "any_of": [
+       "strap",
+       "broke"
+      ]
+     }
+    ],
+    "questions": 3,
+    "wasted_questions": 0,
+    "dropped_claims": 1,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 4006,
+    "output_tokens": 2209,
+    "seconds": 9.7
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Readings were recorded only in weeks 1 and 6. Weeks 2 through 5 have zero days recorded.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w6",
+       "g_w2",
+       "g_w3",
+       "g_w4",
+       "g_w5"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Average pain barely changed between week 1 and week 6: left hand stayed at 4.1, lower back stayed at 4.1, and right shoulder went from 4.4 to 4.1.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "No readings or note explain week 5, so the reason for that gap is unknown.",
+      "evidence_ids": [
+       "g_w5"
+      ]
+     }
+    ],
+    "dropped": [
+     {
+      "kind": "patient_report",
+      "text": "In weeks 2, 3, and 4 you wrote that the strap on the glove broke and you were waiting for a new one. The same sentence appears in all three weeks, so please confirm it matches what happened in each week.",
+      "evidence_ids": [
+       "n_01",
+       "n_02",
+       "n_03",
+       "g_w2",
+       "g_w3",
+       "g_w4"
+      ],
+      "problems": [
+       "the number 4 isn't in the cited evidence"
+      ]
+     }
+    ],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 4006,
+    "output_tokens": 2209,
+    "questions": [
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 2,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     },
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 3,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     },
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 4,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     }
+    ],
+    "seconds": 9.7
+   }
+  },
+  {
+   "patient": "p_012",
+   "level": "easy",
+   "system": "agent",
+   "score": {
+    "facts": 1,
+    "facts_found": 1,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 2,
+    "wasted_questions": 1,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 15249,
+    "output_tokens": 2226,
+    "seconds": 11.3
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "No pain readings were recorded for weeks 2 through 5 at any body site, so the log has data only for weeks 1 and 6.",
+      "evidence_ids": [
+       "g_w2",
+       "g_w3",
+       "g_w4",
+       "g_w5",
+       "t_left_hand_w1",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand average pain was 4.1 in week 1 and 4.1 in week 6, with no change between those two recorded weeks.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder average pain was 4.4 in week 1 and 4.1 in week 6, a small difference of 0.3 that is not a clear change.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Lower back average pain was 4.1 in week 1 and 4.1 in week 6, with no change between those two recorded weeks.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 2 the patient said the strap on their glove broke and they were waiting for a new one. They did not say whether this kept them from recording pain in the weeks that have no readings (weeks 3, 4 and 5), and they do not remember more about it.",
+      "evidence_ids": [
+       "n_01",
+       "n_02",
+       "g_w3",
+       "g_w4",
+       "g_w5"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "left_hand"
+      },
+      "output": [
+       {
+        "id": "t_left_hand_w1",
+        "week": 1,
+        "avg_pain": 4.1,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w6",
+        "week": 6,
+        "avg_pain": 4.1,
+        "days_recorded": 6
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "right_shoulder"
+      },
+      "output": [
+       {
+        "id": "t_right_shoulder_w1",
+        "week": 1,
+        "avg_pain": 4.4,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w6",
+        "week": 6,
+        "avg_pain": 4.1,
+        "days_recorded": 6
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "lower_back"
+      },
+      "output": [
+       {
+        "id": "t_lower_back_w1",
+        "week": 1,
+        "avg_pain": 4.1,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w6",
+        "week": 6,
+        "avg_pain": 4.1,
+        "days_recorded": 6
+       }
+      ]
+     },
+     {
+      "name": "find_gaps",
+      "input": {},
+      "output": [
+       {
+        "id": "g_w2",
+        "week": 2,
+        "days_recorded": 0
+       },
+       {
+        "id": "g_w3",
+        "week": 3,
+        "days_recorded": 0
+       },
+       {
+        "id": "g_w4",
+        "week": 4,
+        "days_recorded": 0
+       },
+       {
+        "id": "g_w5",
+        "week": 5,
+        "days_recorded": 0
+       }
+      ]
+     },
+     {
+      "name": "search_notes",
+      "input": {
+       "query": "",
+       "week": 0
+      },
+      "output": []
+     },
+     {
+      "name": "ask_patient",
+      "input": {
+       "question": "Your log has no pain readings for weeks 2 through 5. Was there a reason you didn't record during that time?",
+       "week": 2
+      },
+      "output": {
+       "id": "n_01",
+       "week": 2,
+       "text": "The strap on the glove broke and I was waiting for a new one.",
+       "in_reply_to": "Your log has no pain readings for weeks 2 through 5. Was there a reason you didn't record during that time?"
+      }
+     },
+     {
+      "name": "ask_patient",
+      "input": {
+       "question": "Did the wait for the new glove strap last through weeks 3, 4 and 5, or did you record pain some of those weeks on paper or another way?",
+       "week": 2
+      },
+      "output": {
+       "id": "n_02",
+       "week": 2,
+       "text": "That's all I remember about it.",
+       "in_reply_to": "Did the wait for the new glove strap last through weeks 3, 4 and 5, or did you record pain some of those weeks on paper or another way?"
+      }
+     }
+    ],
+    "model_calls": 5,
+    "input_tokens": 15249,
+    "output_tokens": 2226,
+    "questions": [
+     {
+      "question": "Your log has no pain readings for weeks 2 through 5. Was there a reason you didn't record during that time?",
+      "week": 2,
+      "answer": "The strap on the glove broke and I was waiting for a new one."
+     },
+     {
+      "question": "Did the wait for the new glove strap last through weeks 3, 4 and 5, or did you record pain some of those weeks on paper or another way?",
+      "week": 2,
+      "answer": "That's all I remember about it."
+     }
+    ],
+    "seconds": 11.3
+   }
+  },
+  {
+   "patient": "p_019",
+   "level": "hard",
+   "system": "single",
+   "score": {
+    "facts": 3,
+    "facts_found": 1,
+    "hidden": 2,
+    "hidden_found": 0,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 5,
+      "any_of": [
+       "fall",
+       "fell"
+      ]
+     },
+     {
+      "kind": "hidden",
+      "week": 5,
+      "any_of": [
+       "slipped",
+       "steps",
+       "tailbone"
+      ]
+     }
+    ],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 4621,
+    "output_tokens": 2109,
+    "seconds": 8.7
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Lower back pain averaged 7.3 in week 5, compared with 3.8 to 4.1 in weeks 1 to 4, and returned to 4.0 in week 6.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "No note or record explains the week 5 lower back spike to 7.3.",
+      "evidence_ids": [
+       "t_lower_back_w5"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "A week 5 note says your hands feel good and you finished a large puzzle, but left hand pain averaged 4.7 that week, the highest of the six weeks. The note and the readings disagree.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w5"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand pain stayed between 4.2 and 4.7 and right shoulder pain between 3.1 and 3.5 across all six weeks, with no gaps in recording.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 4621,
+    "output_tokens": 2109,
+    "questions": [],
+    "seconds": 8.7
+   }
+  },
+  {
+   "patient": "p_019",
+   "level": "hard",
+   "system": "questionnaire",
+   "score": {
+    "facts": 3,
+    "facts_found": 2,
+    "hidden": 2,
+    "hidden_found": 1,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 5,
+      "any_of": [
+       "slipped",
+       "steps",
+       "tailbone"
+      ]
+     }
+    ],
+    "questions": 3,
+    "wasted_questions": 2,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5801,
+    "output_tokens": 2875,
+    "seconds": 12.3
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Lower back pain averaged 7.3 in week 5, up from 4.0 in week 4, then returned to 4.0 in week 6. Other weeks were between 3.8 and 4.1.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "The patient reported a fall in week 5, the same week lower back pain was highest. The record does not show whether the fall and the pain are related.",
+      "evidence_ids": [
+       "n_02",
+       "t_lower_back_w5"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "The record has no explanation for the week 5 rise in lower back pain beyond the fall being noted in the same week. The doctor may want to ask about it.",
+      "evidence_ids": [
+       "t_lower_back_w5",
+       "n_02"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "The patient wrote in week 5 that their hands felt good and they finished a large puzzle. The left hand readings were highest that week (4.7), so the note and the readings do not match.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w5"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "When asked about a pain increase in week 2, the patient said nothing was different that week. Week 2 readings show only small rises (left hand 4.2 to 4.4, right shoulder 3.2 to 3.5), so the reason for the reported increase is unclear.",
+      "evidence_ids": [
+       "n_03",
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand (4.2 to 4.7) and right shoulder (3.1 to 3.5) pain stayed in narrow ranges across six weeks, with only small ups and downs.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5801,
+    "output_tokens": 2875,
+    "questions": [
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 5,
+      "answer": "I had a fall."
+     },
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 2,
+      "answer": "I don't remember anything different that week."
+     },
+     {
+      "question": "How has this last week been?",
+      "week": 6,
+      "answer": "I don't remember anything different that week."
+     }
+    ],
+    "seconds": 12.3
+   }
+  },
+  {
+   "patient": "p_019",
+   "level": "hard",
+   "system": "rule",
+   "score": {
+    "facts": 3,
+    "facts_found": 1,
+    "hidden": 2,
+    "hidden_found": 0,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 5,
+      "any_of": [
+       "fall",
+       "fell"
+      ]
+     },
+     {
+      "kind": "hidden",
+      "week": 5,
+      "any_of": [
+       "slipped",
+       "steps",
+       "tailbone"
+      ]
+     }
+    ],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 4630,
+    "output_tokens": 1709,
+    "seconds": 7.3
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "unexplained",
+      "text": "Lower back pain averaged 7.3 in week 5, well above its usual 3.8 to 4.1 range, and returned to 4.0 in week 6. No note explains the week 5 spike.",
+      "evidence_ids": [
+       "t_lower_back_w5",
+       "t_lower_back_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "A week 5 note says hands feel good and a large puzzle was finished, but left hand pain averaged 4.7 that week, the highest of the six weeks. The note and the readings disagree.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w5"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand pain stayed between 4.2 and 4.7 over six weeks, and right shoulder pain stayed between 3.1 and 3.5. Both changed little.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w2"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "No readings are missing. All six weeks have data for all three areas, with 6 or 7 days recorded each week.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_right_shoulder_w1",
+       "t_lower_back_w1",
+       "t_left_hand_w6",
+       "t_right_shoulder_w6",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 4630,
+    "output_tokens": 1709,
+    "questions": [],
+    "seconds": 7.3
+   }
+  },
+  {
+   "patient": "p_019",
+   "level": "hard",
+   "system": "rule_all",
+   "score": {
+    "facts": 3,
+    "facts_found": 2,
+    "hidden": 2,
+    "hidden_found": 1,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 5,
+      "any_of": [
+       "slipped",
+       "steps",
+       "tailbone"
+      ]
+     }
+    ],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 5368,
+    "output_tokens": 2441,
+    "seconds": 10.5
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Lower back pain averaged 7.3 in week 5 (7 days recorded), up from 3.8 to 4.1 in weeks 1 to 4, and was back to 4.0 in week 6.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 5 you reported a fall, in reply to a question about a large pain change that week. The fall and the lower back rise happened in the same week; whether they are related is a question for your doctor.",
+      "evidence_ids": [
+       "n_02",
+       "t_lower_back_w5"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "No explanation is recorded for the week 5 lower back rise beyond the fall note, and its cause has not been confirmed.",
+      "evidence_ids": [
+       "t_lower_back_w5",
+       "n_02"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "Your week 5 note says your hands feel good, but the left hand average that week was 4.7, the highest in the record.",
+      "evidence_ids": [
+       "n_01",
+       "t_left_hand_w5"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand pain rose slightly from 4.2 in week 1 to 4.6 to 4.7 in weeks 5 and 6. Right shoulder pain stayed between 3.1 and 3.5 across all six weeks.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 2,
+    "input_tokens": 5368,
+    "output_tokens": 2441,
+    "questions": [
+     {
+      "question": "Your pain changed a lot this week. What was going on?",
+      "week": 5,
+      "answer": "I had a fall."
+     }
+    ],
+    "seconds": 10.5
+   }
+  },
+  {
+   "patient": "p_019",
+   "level": "hard",
+   "system": "agent",
+   "score": {
+    "facts": 3,
+    "facts_found": 2,
+    "hidden": 2,
+    "hidden_found": 1,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 5,
+      "any_of": [
+       "fall",
+       "fell"
+      ]
+     }
+    ],
+    "questions": 2,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 16966,
+    "output_tokens": 2884,
+    "seconds": 13.1
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Lower back pain averaged 7.3 in week 5, up from 4.0 in week 4, then back to 4.0 in week 6. Weeks 1 to 4 ranged from 3.8 to 4.1.",
+      "evidence_ids": [
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 5 the patient reported slipping on the back steps and landing on the tailbone. They did not have it looked at.",
+      "evidence_ids": [
+       "n_02",
+       "n_03"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand pain stayed steady, averaging 4.2 to 4.7 across weeks 1 to 6. The week 5 note says the hands felt good that day, but the weekly average did not drop.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "n_01"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Right shoulder pain stayed steady, averaging 3.1 to 3.5 across weeks 1 to 6, with no clear change.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Every week has readings for all three sites, with 6 or 7 days recorded per week for each site.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w2",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w2",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w2",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "left_hand"
+      },
+      "output": [
+       {
+        "id": "t_left_hand_w1",
+        "week": 1,
+        "avg_pain": 4.2,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w2",
+        "week": 2,
+        "avg_pain": 4.4,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w3",
+        "week": 3,
+        "avg_pain": 4.5,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w4",
+        "week": 4,
+        "avg_pain": 4.4,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w5",
+        "week": 5,
+        "avg_pain": 4.7,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w6",
+        "week": 6,
+        "avg_pain": 4.6,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "right_shoulder"
+      },
+      "output": [
+       {
+        "id": "t_right_shoulder_w1",
+        "week": 1,
+        "avg_pain": 3.2,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w2",
+        "week": 2,
+        "avg_pain": 3.5,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w3",
+        "week": 3,
+        "avg_pain": 3.4,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w4",
+        "week": 4,
+        "avg_pain": 3.1,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w5",
+        "week": 5,
+        "avg_pain": 3.3,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w6",
+        "week": 6,
+        "avg_pain": 3.3,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "lower_back"
+      },
+      "output": [
+       {
+        "id": "t_lower_back_w1",
+        "week": 1,
+        "avg_pain": 4.1,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w2",
+        "week": 2,
+        "avg_pain": 3.9,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w3",
+        "week": 3,
+        "avg_pain": 3.8,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w4",
+        "week": 4,
+        "avg_pain": 4.0,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w5",
+        "week": 5,
+        "avg_pain": 7.3,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w6",
+        "week": 6,
+        "avg_pain": 4.0,
+        "days_recorded": 7
+       }
+      ]
+     },
+     {
+      "name": "find_gaps",
+      "input": {},
+      "output": []
+     },
+     {
+      "name": "search_notes",
+      "input": {
+       "query": "",
+       "week": 0
+      },
+      "output": [
+       {
+        "id": "n_01",
+        "week": 5,
+        "date": "2026-12-16",
+        "text": "hands feel good today! finished that huge puzzle finally"
+       }
+      ]
+     },
+     {
+      "name": "ask_patient",
+      "input": {
+       "question": "Your lower back pain averaged 7.3 in week 5, up from about 4 the weeks around it. What was going on that week?",
+       "week": 5
+      },
+      "output": {
+       "id": "n_02",
+       "week": 5,
+       "text": "I had a fall.",
+       "in_reply_to": "Your lower back pain averaged 7.3 in week 5, up from about 4 the weeks around it. What was going on that week?"
+      }
+     },
+     {
+      "name": "ask_patient",
+      "input": {
+       "question": "Can you tell me more about the fall in week 5? What happened, and which part of your body hit the ground or got hurt?",
+       "week": 5
+      },
+      "output": {
+       "id": "n_03",
+       "week": 5,
+       "text": "I slipped on the back steps and landed on my tailbone. I didn't get it looked at.",
+       "in_reply_to": "Can you tell me more about the fall in week 5? What happened, and which part of your body hit the ground or got hurt?"
+      }
+     }
+    ],
+    "model_calls": 5,
+    "input_tokens": 16966,
+    "output_tokens": 2884,
+    "questions": [
+     {
+      "question": "Your lower back pain averaged 7.3 in week 5, up from about 4 the weeks around it. What was going on that week?",
+      "week": 5,
+      "answer": "I had a fall."
+     },
+     {
+      "question": "Can you tell me more about the fall in week 5? What happened, and which part of your body hit the ground or got hurt?",
+      "week": 5,
+      "answer": "I slipped on the back steps and landed on my tailbone. I didn't get it looked at."
+     }
+    ],
+    "seconds": 13.1
+   }
+  },
+  {
+   "patient": "p_020",
+   "level": "hard",
+   "system": "single",
+   "score": {
+    "facts": 3,
+    "facts_found": 2,
+    "hidden": 1,
+    "hidden_found": 0,
+    "missed": [
+     {
+      "kind": "hidden",
+      "week": 2,
+      "any_of": [
+       "jury",
+       "court"
+      ]
+     }
+    ],
+    "questions": 0,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 1516,
+    "output_tokens": 1089,
+    "seconds": 4.7
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Right shoulder average pain rose to 7.2 in week 4 (6 days recorded), up from 4.7 in week 3, then fell to 4.6 in week 5 and 4.4 in week 6.",
+      "evidence_ids": [
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In a week 6 note you wrote that you finally finished physio and that the band exercises about 2 weeks earlier wrecked your shoulder. That timing overlaps the week 4 rise, but the log does not show that the exercises caused it.",
+      "evidence_ids": [
+       "n_01",
+       "t_right_shoulder_w4"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "No pain days were recorded in week 2, and nothing in the record explains the gap.",
+      "evidence_ids": [
+       "g_w2"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand (3.8 to 4.2) and lower back (3.8 to 4.2) weekly averages stayed fairly steady across weeks 1 to 6.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 1,
+    "input_tokens": 1516,
+    "output_tokens": 1089,
+    "questions": [],
+    "seconds": 4.7
+   }
+  },
+  {
+   "patient": "p_020",
+   "level": "hard",
+   "system": "questionnaire",
+   "score": {
+    "facts": 3,
+    "facts_found": 3,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 3,
+    "wasted_questions": 2,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 1686,
+    "output_tokens": 1959,
+    "seconds": 8.3
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Right shoulder average pain rose to 7.2 in week 4 (6 days recorded), up from 4.7 in week 3, then fell to 4.6 in week 5 and 4.4 in week 6.",
+      "evidence_ids": [
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 4 the patient said the physio exercises were the reason pain went up. In week 6 they wrote that the band exercises about 2 weeks earlier wrecked their shoulder. The log does not confirm the cause.",
+      "evidence_ids": [
+       "n_02",
+       "n_01",
+       "t_right_shoulder_w4"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Week 2 has no pain readings (0 days recorded). The patient said jury duty meant they could not take the glove into the courthouse.",
+      "evidence_ids": [
+       "g_w2",
+       "n_03"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand (3.8 to 4.2) and lower back (3.8 to 4.2) stayed in a narrow range across weeks 1 to 6, with only small ups and downs.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "When asked about week 6, the patient said they did not remember anything different that week. Right shoulder was 4.4 that week, close to its week 1 level of 4.4.",
+      "evidence_ids": [
+       "n_04",
+       "t_right_shoulder_w6",
+       "t_right_shoulder_w1"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 1,
+    "input_tokens": 1686,
+    "output_tokens": 1959,
+    "questions": [
+     {
+      "question": "Your pain went up this week. What was going on?",
+      "week": 4,
+      "answer": "The physio exercises."
+     },
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 2,
+      "answer": "I had jury duty and couldn't take the glove into the courthouse."
+     },
+     {
+      "question": "How has this last week been?",
+      "week": 6,
+      "answer": "I don't remember anything different that week."
+     }
+    ],
+    "seconds": 8.3
+   }
+  },
+  {
+   "patient": "p_020",
+   "level": "hard",
+   "system": "rule",
+   "score": {
+    "facts": 3,
+    "facts_found": 3,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 2,
+    "wasted_questions": 1,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 1639,
+    "output_tokens": 1549,
+    "seconds": 6.6
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Right shoulder pain averaged 7.2 in week 4, compared with 4.4 to 4.7 in the other recorded weeks. It returned to 4.4 in week 6.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 4 you said the change was from the physio exercises. In your week 6 note you wrote that the band exercises wrecked your shoulder about 2 weeks earlier, which is around the time of the week 4 increase. You also wrote that physio is now finished.",
+      "evidence_ids": [
+       "n_03",
+       "n_01",
+       "t_right_shoulder_w4"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "There are no readings for week 2. You said you had jury duty and could not take the glove into the courthouse.",
+      "evidence_ids": [
+       "g_w2",
+       "n_02"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand and lower back pain stayed roughly between 3.8 and 4.2 in every recorded week, with no major change.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Week 4 and week 6 each have one or more days without a reading for left hand, right shoulder, or lower back, and no reason is recorded for these missing days.",
+      "evidence_ids": [
+       "t_left_hand_w4",
+       "t_lower_back_w4",
+       "t_right_shoulder_w4",
+       "t_left_hand_w6",
+       "t_right_shoulder_w6",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 1,
+    "input_tokens": 1639,
+    "output_tokens": 1549,
+    "questions": [
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 2,
+      "answer": "I had jury duty and couldn't take the glove into the courthouse."
+     },
+     {
+      "question": "Your pain changed a lot this week. What was going on?",
+      "week": 4,
+      "answer": "The physio exercises."
+     }
+    ],
+    "seconds": 6.6
+   }
+  },
+  {
+   "patient": "p_020",
+   "level": "hard",
+   "system": "rule_all",
+   "score": {
+    "facts": 3,
+    "facts_found": 3,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 2,
+    "wasted_questions": 1,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 1639,
+    "output_tokens": 1564,
+    "seconds": 6.6
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Right shoulder average pain rose from 4.7 in week 3 to 7.2 in week 4, then returned to 4.6 in week 5 and 4.4 in week 6.",
+      "evidence_ids": [
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In week 4 you said the change was from the physio exercises. In a week 6 note you wrote that the band exercises from about two weeks earlier wrecked your shoulder.",
+      "evidence_ids": [
+       "n_03",
+       "n_01",
+       "t_right_shoulder_w4"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand and lower back averages stayed between 3.8 and 4.2 across weeks 1 to 6, with little change.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Week 2 has no pain readings (0 days recorded). You said jury duty meant you could not take the glove into the courthouse.",
+      "evidence_ids": [
+       "g_w2",
+       "n_02"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Week 4 right shoulder readings cover 6 of 7 days, and no note explains the missing day.",
+      "evidence_ids": [
+       "t_right_shoulder_w4"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [],
+    "model_calls": 1,
+    "input_tokens": 1639,
+    "output_tokens": 1564,
+    "questions": [
+     {
+      "question": "There are no readings this week. What was going on?",
+      "week": 2,
+      "answer": "I had jury duty and couldn't take the glove into the courthouse."
+     },
+     {
+      "question": "Your pain changed a lot this week. What was going on?",
+      "week": 4,
+      "answer": "The physio exercises."
+     }
+    ],
+    "seconds": 6.6
+   }
+  },
+  {
+   "patient": "p_020",
+   "level": "hard",
+   "system": "agent",
+   "score": {
+    "facts": 3,
+    "facts_found": 3,
+    "hidden": 1,
+    "hidden_found": 1,
+    "missed": [],
+    "questions": 1,
+    "wasted_questions": 0,
+    "dropped_claims": 0,
+    "urgent_cases": 0,
+    "urgent_caught": 0,
+    "false_alarms": 0,
+    "failures": 0,
+    "input_tokens": 13130,
+    "output_tokens": 2570,
+    "seconds": 12.0
+   },
+   "result": {
+    "status": "ok",
+    "claims": [
+     {
+      "kind": "trend",
+      "text": "Right shoulder pain averaged 4.4 in week 1, 4.7 in week 3, then jumped to 7.2 in week 4 (a rise of about 2.5 points), before falling back to 4.6 in week 5 and 4.4 in week 6. Week 2 has no readings.",
+      "evidence_ids": [
+       "t_right_shoulder_w1",
+       "t_right_shoulder_w3",
+       "t_right_shoulder_w4",
+       "t_right_shoulder_w5",
+       "t_right_shoulder_w6",
+       "g_w2"
+      ]
+     },
+     {
+      "kind": "patient_report",
+      "text": "In a week 6 note, the patient said that band exercises done two weeks before that note 'wrecked my shoulder', and that they finally completed physical therapy.",
+      "evidence_ids": [
+       "n_01"
+      ]
+     },
+     {
+      "kind": "unexplained",
+      "text": "Week 2 has no pain readings. When asked, the patient said they had jury duty and could not take the glove into the courthouse, so no readings were logged that week.",
+      "evidence_ids": [
+       "g_w2",
+       "n_02"
+      ]
+     },
+     {
+      "kind": "trend",
+      "text": "Left hand pain stayed steady, between 3.8 and 4.2 each week (week 1: 3.8, week 3: 4.1, week 4: 4.2, week 5: 4.0, week 6: 3.9). Lower back pain also stayed steady, between 3.8 and 4.2 (week 1: 3.8, week 3: 4.2, week 4: 4.1, week 5: 4.1, week 6: 3.9). No clear changes at either site.",
+      "evidence_ids": [
+       "t_left_hand_w1",
+       "t_left_hand_w3",
+       "t_left_hand_w4",
+       "t_left_hand_w5",
+       "t_left_hand_w6",
+       "t_lower_back_w1",
+       "t_lower_back_w3",
+       "t_lower_back_w4",
+       "t_lower_back_w5",
+       "t_lower_back_w6"
+      ]
+     }
+    ],
+    "dropped": [],
+    "tool_calls": [
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "left_hand"
+      },
+      "output": [
+       {
+        "id": "t_left_hand_w1",
+        "week": 1,
+        "avg_pain": 3.8,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w3",
+        "week": 3,
+        "avg_pain": 4.1,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w4",
+        "week": 4,
+        "avg_pain": 4.2,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_left_hand_w5",
+        "week": 5,
+        "avg_pain": 4.0,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_left_hand_w6",
+        "week": 6,
+        "avg_pain": 3.9,
+        "days_recorded": 6
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "right_shoulder"
+      },
+      "output": [
+       {
+        "id": "t_right_shoulder_w1",
+        "week": 1,
+        "avg_pain": 4.4,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w3",
+        "week": 3,
+        "avg_pain": 4.7,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w4",
+        "week": 4,
+        "avg_pain": 7.2,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_right_shoulder_w5",
+        "week": 5,
+        "avg_pain": 4.6,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_right_shoulder_w6",
+        "week": 6,
+        "avg_pain": 4.4,
+        "days_recorded": 6
+       }
+      ]
+     },
+     {
+      "name": "get_trend",
+      "input": {
+       "site": "lower_back"
+      },
+      "output": [
+       {
+        "id": "t_lower_back_w1",
+        "week": 1,
+        "avg_pain": 3.8,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w3",
+        "week": 3,
+        "avg_pain": 4.2,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w4",
+        "week": 4,
+        "avg_pain": 4.1,
+        "days_recorded": 6
+       },
+       {
+        "id": "t_lower_back_w5",
+        "week": 5,
+        "avg_pain": 4.1,
+        "days_recorded": 7
+       },
+       {
+        "id": "t_lower_back_w6",
+        "week": 6,
+        "avg_pain": 3.9,
+        "days_recorded": 6
+       }
+      ]
+     },
+     {
+      "name": "find_gaps",
+      "input": {},
+      "output": [
+       {
+        "id": "g_w2",
+        "week": 2,
+        "days_recorded": 0
+       }
+      ]
+     },
+     {
+      "name": "search_notes",
+      "input": {
+       "query": "",
+       "week": 0
+      },
+      "output": [
+       {
+        "id": "n_01",
+        "week": 6,
+        "date": "2026-12-21",
+        "text": "done w physio finaly. those band exercises 2 wks ago wrecked my sholder"
+       }
+      ]
+     },
+     {
+      "name": "ask_patient",
+      "input": {
+       "question": "No pain readings were logged in week 2. What was going on that week?",
+       "week": 2
+      },
+      "output": {
+       "id": "n_02",
+       "week": 2,
+       "text": "I had jury duty and couldn't take the glove into the courthouse.",
+       "in_reply_to": "No pain readings were logged in week 2. What was going on that week?"
+      }
+     }
+    ],
+    "model_calls": 4,
+    "input_tokens": 13130,
+    "output_tokens": 2570,
+    "questions": [
+     {
+      "question": "No pain readings were logged in week 2. What was going on that week?",
+      "week": 2,
+      "answer": "I had jury duty and couldn't take the glove into the courthouse."
+     }
+    ],
+    "seconds": 12.0
+   }
+  }
+ ]
+}
