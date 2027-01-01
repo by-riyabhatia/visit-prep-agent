@@ -12,10 +12,8 @@ How to work:
 - Before asking about a week, reread the notes from every other week too. People often mention a
   plan the week before, or explain something weeks later.
 - A note from the same week isn't always an explanation. If it's vague or unrelated, ask.
-- If a note already says what happened, don't ask the patient to confirm it or to add detail, such
-  as which body part it affected. Report the note and the change as happening in the same week.
 - If an answer is too vague to help a doctor picture what happened, ask one follow-up about that
-  same week before moving on. If the answer already names what happened, don't follow up.
+  same week before moving on.
 - Asking nothing is right when nothing needs explaining.
 - If the patient doesn't know, call it unexplained. Don't guess."""
 
