@@ -1,7 +1,7 @@
 # Visit prep agent
 
 People with chronic pain often log their symptoms, but a log says *that* pain jumped in week 3, not *why*.
-This agent reads a pain log, notices what's missing, asks the patient about it, and writes a short summary
+This project reads a pain log, notices what's missing, asks the patient about it, and writes a short summary
 for their doctor. Every claim cites the reading, note or answer it came from.
 
 > **Research demo, not a medical device.** It doesn't diagnose or give medical advice.
@@ -9,18 +9,74 @@ for their doctor. Every claim cites the reading, note or answer it came from.
 
 ## Does it need to be an agent?
 
-That's the question this repo tests. All four systems share the same model, writing rules and checker:
+Mostly no, and that's the most useful thing I learned. On patients it hadn't been tuned on, the agent found
+about as many hidden facts as a simple rule. It bothered patients with fewer questions, but cost almost twice as much.
 
-| System | How it works |
-|---|---|
-| `single` | The whole record in one prompt. Asks nothing. |
-| `questionnaire` | Code always asks three questions about sensible weeks, then one prompt. |
-| `rule` | Code asks only about weeks with a gap or a clear change and no note. It can't read the notes. |
-| `agent` | Claude decides what to look up and which questions, if any, are worth asking. |
+**Holdout: 6 patients, 3 runs each, Claude Haiku 5.5**
 
-## Results
+| System | How it decides what to ask | Hidden facts found | Questions (wasted) | Cost per patient |
+|---|---|---|---|---|
+| `single` | Never asks | 0/15 | 0 | $0.0015 |
+| `questionnaire` | Always the same three questions | 12/15 | 48 (33) | $0.0014 |
+| `rule` | Any gap or jump of 1.5+ points, unless that week has a note | 6/15 | 18 (3) | $0.0013 |
+| `rule_all` | Any gap or jump of 1.5+ points | 12/15 | 27 (6) | $0.0013 |
+| `agent` | Claude reads the notes, then decides, and can follow up | **13/15** | **20 (3)** | $0.0024 |
 
-**Not run yet.** <!-- Paste the table from `python -m evals.run` here, then say what you changed and why. -->
+A *hidden fact* is something only the patient's answer reveals. A question is *wasted* if nothing happened that
+week, a note already explains it, or the patient has nothing to add. These are corrected scores:
+see [Two scoring bugs](#two-scoring-bugs).
+
+On the 14 development patients, the agent found 24/24 hidden facts and `rule_all` found 21/24. That gap came from
+one patient written to need a follow-up question, so I trust the holdout more.
+
+**What I'd ship:** `rule_all` first, because it's cheaper, predictable and easy to test. The agent's real strength
+is following up on a vague answer, so the next thing to try is the rule plus one follow-up written by Claude.
+
+## What the agent does well
+
+From a holdout run (patient `p_019`):
+
+> **Agent:** Your lower back pain averaged 7.3 in week 5, up from about 4 before and after. What was going on that week?
+> **Patient:** I had a fall.
+> **Agent:** Can you tell me a bit more about the fall in week 5, such as when it happened, whether you were hurt, and whether you were seen by anyone?
+> **Patient:** I slipped on the back steps and landed on my tailbone. I didn't get it looked at.
+
+It isn't reliable, though: in one of three runs it stopped at "I had a fall."
+
+## Choosing the prompt
+
+Three runs of each version on the development patients:
+
+| Version | Change | Hidden facts per run | Wasted questions per run |
+|---|---|---|---|
+| v1 | Starting point | 7, 7, 7 of 8 | 4, 4, 2 |
+| **v2** | Follow up on vague answers; check other weeks' notes | **8, 8, 8 of 8** | 4, 5, 3 |
+| v3 | Don't ask about what a note already explains | 8, 7, 7 of 8 | 2, 2, 3 |
+
+I kept v2. An extra question costs the patient a few seconds, but a missed fact might be one the doctor needs.
+
+I also tried Claude Sonnet 5.6 once, with v1 on the eight easier patients. It found the same facts as Haiku and
+wasted one fewer question, which didn't justify 20 times the price per token.
+
+## Two scoring bugs
+
+After the holdout runs, I read the outputs and found that the scoring was wrong in two ways:
+
+1. The checker misread lists such as "weeks 2, 3, and 4" and dropped true claims. This hurt the baselines most.
+2. "Slipped on the back steps" didn't count as reporting a fall. This hurt the agent.
+
+I fixed both and rescored every saved run without calling Claude again:
+
+| Holdout | `single` | `questionnaire` | `rule` | `rule_all` | `agent` |
+|---|---|---|---|---|---|
+| As first scored | 0/15 | 11/15 | 5/15 | 10/15 | 12/15 |
+| Corrected | 0/15 | 12/15 | 6/15 | 12/15 | 13/15 |
+
+Development scores didn't change. Keyword scoring still undercounts: one agent summary says "slipping" and is
+marked as missing the fall. I left that alone so that I wasn't adjusting the scoring to fit the results.
+
+An earlier bug went the other way: the checker passed a false number in a summary that said pain moved "0.5 to 0.8
+points," when no body site had moved by 0.8. Both checker bugs are now tests.
 
 ## Run it
 
@@ -28,28 +84,38 @@ That's the question this repo tests. All four systems share the same model, writ
 pip install -r requirements.txt
 cp .env.example .env
 ant auth login                    # or put an API key in .env
-python -m pytest                  # no key needed
+python -m pytest                  # makes no API calls
 python -m agent p_001             # one patient
-python -m evals.run               # compare all four systems
+python -m evals.run               # compare all five systems
+python -m evals.rescore           # rescore saved results, makes no API calls
 ```
-
-Run `python -m evals.run --split holdout` once, after you've stopped changing prompts.
 
 ## How it works
 
 - `agent/tools.py`: the record and four tools. All math happens here.
 - `agent/loop.py`: calls Claude, runs the tools it asks for, and stops after 12 calls.
+- `agent/systems.py`: the agent's prompt and the four baselines.
 - `agent/checker.py`: rejects claims with made-up sources, wrong numbers, or diagnosis language. Claude gets
   one chance to fix them, then they're dropped.
-- `evals/`: scores each system against facts planted in the data.
+- `evals/`: scores each system against facts planted in the data. Every run is saved in `evals/results/`.
+
+The loop is written by hand instead of using the SDK's tool runner, because an urgent symptom has to end the run
+immediately and not go back to Claude as a tool error.
 
 ## Limitations
 
-- There are 20 fictional patients, so small differences between systems mean little.
-- The `rule` baseline and the harder patients were written by the same author, knowing where the rule is weak.
-  Beating it here doesn't show that it would lose on real logs.
+- There are only 20 fictional patients, and the same author wrote them, the rules and the prompts. The harder
+  ones were written knowing where `rule` is weak.
+- With 15 chances on the holdout, a difference of one fact could easily be luck.
 - The scripted patient answers by week and ignores how well a question is worded.
+- The scoring is strict about `p_014`: it counts a question as wasted although the note there only mentions a plan.
 - The checker verifies sources and numbers, not meaning. "Rose from 7 to 4" would pass.
-- Facts are scored by keyword, which can miss a good paraphrase or credit a bad sentence.
+- Rescoring rechecks final answers. If the old checker made Claude remove a claim earlier, that claim is lost.
+- The 1.5-point threshold is a guess, not a clinical standard.
 - The urgent-symptom check is a short keyword list and isn't safe for real use.
-- Whether patients want this is still a hypothesis.
+- No clinician has reviewed this, and whether patients want it is still a hypothesis.
+
+## How AI was used
+
+Claude wrote most of the code, the fictional patients, and the drafts of the prompts and this README.
+<!-- RIYA: replace this line with what you did yourself. Be specific, and include only what's true. -->
