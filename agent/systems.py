@@ -1,4 +1,4 @@
-"""The four systems we compare."""
+"""The five systems we compare."""
 import json
 
 from .loop import RULES, run_loop
@@ -12,8 +12,10 @@ How to work:
 - Before asking about a week, reread the notes from every other week too. People often mention a
   plan the week before, or explain something weeks later.
 - A note from the same week isn't always an explanation. If it's vague or unrelated, ask.
+- If a note already says what happened, don't ask the patient to confirm it or to add detail, such
+  as which body part it affected. Report the note and the change as happening in the same week.
 - If an answer is too vague to help a doctor picture what happened, ask one follow-up about that
-  same week before moving on.
+  same week before moving on. If the answer already names what happened, don't follow up.
 - Asking nothing is right when nothing needs explaining.
 - If the patient doesn't know, call it unexplained. Don't guess."""
 
@@ -39,12 +41,17 @@ def run_questionnaire(client, session):
 
 
 def run_rule(client, session):
-    """Baseline 3, the one to beat: code asks only about weeks that look unexplained.
-
-    It sees whether a week has a note, but not what the note says. The agent earns
-    its place only if understanding the notes and answers is worth something.
-    """
+    """Baseline 3: code asks about gaps and clear changes, skipping weeks that have a note."""
     return ask_then_summarize(client, session, pick_by_rule(session))
+
+
+def run_rule_all(client, session):
+    """Baseline 4, the one to beat: the same rule, but it asks even if the week has a note.
+
+    It can't read the notes or follow up on an answer. The agent earns its place
+    only if doing those things is worth something.
+    """
+    return ask_then_summarize(client, session, pick_by_rule(session, skip_noted=False))
 
 
 def ask_then_summarize(client, session, questions):
@@ -78,9 +85,9 @@ def pick_questions(session):
 CLEAR_CHANGE = 1.5  # points on the 0-10 scale. A guess: set it from what you know about patients
 
 
-def pick_by_rule(session):
-    """Up to three weeks with a gap or a clear change, skipping weeks that have a note."""
-    noted = {n["week"] for n in session.notes}
+def pick_by_rule(session, skip_noted=True):
+    """Up to three weeks with a gap or a clear change."""
+    noted = {n["week"] for n in session.notes} if skip_noted else set()
     asks = {g["week"]: "There are no readings this week. What was going on?" for g in session.find_gaps()}
     for site in session.sites:
         rows = session.get_trend(site)
@@ -91,4 +98,5 @@ def pick_by_rule(session):
     return [(question, week) for week, question in sorted(asks.items()) if week not in noted][:3]
 
 
-SYSTEMS = {"single": run_single, "questionnaire": run_questionnaire, "rule": run_rule, "agent": run_agent}
+SYSTEMS = {"single": run_single, "questionnaire": run_questionnaire, "rule": run_rule,
+           "rule_all": run_rule_all, "agent": run_agent}
