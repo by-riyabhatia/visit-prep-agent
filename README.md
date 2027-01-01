@@ -114,8 +114,3 @@ immediately and not go back to Claude as a tool error.
 - The 1.5-point threshold is a guess, not a clinical standard.
 - The urgent-symptom check is a short keyword list and isn't safe for real use.
 - No clinician has reviewed this, and whether patients want it is still a hypothesis.
-
-## How AI was used
-
-Claude wrote most of the code, the fictional patients, and the drafts of the prompts and this README.
-<!-- RIYA: replace this line with what you did yourself. Be specific, and include only what's true. -->
