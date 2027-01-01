@@ -3,7 +3,7 @@
 ## The problem
 
 Fibromyalgia causes long-lasting, widespread pain, and [no specific test can confirm it](https://medlineplus.gov/fibromyalgia.html).
-Much of what a doctor has to go on is what the patient tells them: where it hurts, when it changed, and what else
+Much of what a doctor uses is what the patient tells them: where it hurts, when it changed, and what else
 was happening at the time. That's a lot to remember in a short appointment.
 
 I built **FDetect**, a screening research platform for fibromyalgia. It uses a model that can recognize pain patterns. 
