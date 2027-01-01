@@ -9,6 +9,7 @@ from agent.loop import MAX_STEPS
 from agent.systems import pick_by_rule, pick_questions, run_agent, run_questionnaire, run_single
 from agent.tools import DATA, Session, UrgentSymptom
 from data.generate import STORIES, build
+from evals.rescore import rescore
 from evals.score import count_wasted, score, table
 
 
@@ -114,6 +115,24 @@ def test_checker_rejects_differences_across_sites():
     assert any("0.8" in p for p in check_claim(bad, session.evidence()))
 
 
+def test_checker_reads_lists_of_weeks():
+    """Another real miss: the first checker read the 4 in "2, 3, and 4" as a made-up number,
+    so it dropped true claims. This hurt the rule_all baseline on p_012."""
+    evidence = {f"g_w{w}": dict(id=f"g_w{w}", week=w, days_recorded=0) for w in (2, 3, 4, 5)}
+    for text in ("No readings in weeks 2, 3, and 4.", "No readings in weeks 2, 3, 4, or 5."):
+        assert check_claim(claim(text, *evidence), evidence) == []
+        assert check_claim(claim(text, "g_w2", "g_w3"), evidence)  # still needs all the evidence
+
+
+def test_rescore_recovers_a_wrongly_dropped_claim():
+    text = "In weeks 2, 3, and 4 the strap on the glove was broken."
+    dropped = {**claim(text, "n_01", "n_02", "n_03", kind="patient_report"), "problems": ["old bug"]}
+    questions = [dict(week=w, question="What was going on?", answer="The strap broke.") for w in (2, 3, 4)]
+    result = dict(status="ok", claims=[], dropped=[dropped], questions=questions,
+                  input_tokens=1, output_tokens=1, seconds=1)
+    assert rescore(dict(patient="p_012", result=result))["hidden_found"] == 1
+
+
 def test_follow_up_gets_more_detail():
     s = Session.load("p_017")
     answers = [s.ask_patient("What was going on?", 4)["text"] for _ in range(3)]
@@ -134,6 +153,7 @@ def test_rule_sees_changes_but_not_what_notes_say():
     assert weeks("p_001") == [3] and weeks("p_003") == [] and weeks("p_008") == [4]
     assert weeks("p_013") == []   # skipped because of an unrelated note
     assert weeks("p_014") == [3]  # asked, though the week before explains it
+    assert [w for _, w in pick_by_rule(Session.load("p_013"), skip_noted=False)] == [4]
 
 
 def test_agent_asks_cites_and_scores():

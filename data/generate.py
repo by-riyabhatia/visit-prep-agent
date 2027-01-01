@@ -136,7 +136,7 @@ STORIES = [
          answers={5: ["I had a fall.",
                       "I slipped on the back steps and landed on my tailbone. I didn't get it looked at."]},
          facts=[dict(kind="trend", site="lower_back", week=5),
-                dict(kind="hidden", week=5, any_of=["fall", "fell"]),
+                dict(kind="hidden", week=5, any_of=["fall", "fell", "slipped"]),
                 dict(kind="hidden", week=5, any_of=["slipped", "steps", "tailbone"])]),
     dict(id="p_020", split="holdout", level="hard", about="A gap nobody explained, and a spike explained later",
          lifts=[("right_shoulder", 4, 4, 2.8)], missing=[2],

@@ -7,7 +7,7 @@ would numbers written as words. Judging meaning is a job for a person or a grade
 import re
 
 # "week 3", or a list or range after the plural: "weeks 2-4", "weeks 1, 2 and 5"
-WEEK_REF = re.compile(r"\bweek\s+(\d+)|\bweeks\s+(\d+(?:\s*(?:,|-|–|to|through|and|&)+\s*\d+(?!\.?\d))*)", re.I)
+WEEK_REF = re.compile(r"\bweek\s+(\d+)|\bweeks\s+(\d+(?:(?:\s*(?:,|-|–|to|through|and|or|&))+\s*\d+(?!\.?\d))*)", re.I)
 SCALE = re.compile(r"\s*(?:/\s*10\b|out of 10\b)|\b0\s*(?:-|–|to)\s*10\b", re.I)
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 OFF_LIMITS = re.compile(r"fibromyalgia|diagnos\w*|\bshould\b|\brecommend\w*|\badvis\w*", re.I)
