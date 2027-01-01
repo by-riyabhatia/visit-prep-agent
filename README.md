@@ -29,8 +29,22 @@ see [Two scoring bugs](#two-scoring-bugs).
 On the 14 development patients, the agent found 24/24 hidden facts and `rule_all` found 21/24. That gap came from
 one patient written to need a follow-up question, so I trust the holdout more.
 
-**What I'd ship:** `rule_all` first, because it's cheaper, predictable and easy to test. The agent's real strength
-is following up on a vague answer, so the next thing to try is the rule plus one follow-up written by Claude.
+## What I'd ship
+
+I'd start with `rule_all`, because it's cheaper, predictable and easy to test. Its weakness is that it can't
+follow up on a vague answer, which is what the agent does best. So the next version I'd build combines them:
+
+| Step | Who does it | Example |
+|---|---|---|
+| 1. Find the weeks worth asking about | Code: any gap, or a jump of 1.5+ points | Hand pain jumped in week 4 |
+| 2. Ask the first question | Code: always the same wording | "Your pain changed a lot this week. What was going on?" |
+| 3. Judge the answer | Claude: is it clear enough for a doctor? | "It was the new job." Not clear |
+| 4. Ask one follow-up, only if needed | Claude | "What kind of work do you do in the new job?" |
+| 5. Write the summary | Claude, then the checker | Cites both answers |
+
+Claude makes one small decision instead of running the whole process, so this should cost less than the full agent
+and be easier to test. **I haven't built or tested it yet.** It would still ask about things that the notes already
+explain, as `rule_all` does.
 
 ## What the agent does well
 
